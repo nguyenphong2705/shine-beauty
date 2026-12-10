@@ -18,6 +18,7 @@ class CheckoutService
 {
     public const FREE_SHIPPING_THRESHOLD = 900000;
     public const STANDARD_SHIPPING_FEE = 15000;
+    public const VAT_RATE = 0.10;
 
     // 1. Bảng giá Phí cố định (Flat Rate)
     public const FLAT_INNER_FEE = 15000;      // 15.000₫ Nội thành (TP.HCM / Hà Nội)
@@ -194,6 +195,7 @@ class CheckoutService
         }
 
         $afterDiscount = max(0, $subtotal - $discountAmount);
+        $vatAmount = $subtotal > 0 ? (int) round($afterDiscount * self::VAT_RATE) : 0;
         $shippingDetails = $this->calculateShippingDetails($subtotal, $afterDiscount, $shippingMode, $province, $district);
         $shippingFee = $shippingDetails['fee'];
 
@@ -201,12 +203,14 @@ class CheckoutService
             ? (self::FREE_SHIPPING_THRESHOLD - $afterDiscount)
             : 0;
 
-        $totalAmount = $subtotal > 0 ? ($afterDiscount + $shippingFee) : 0;
+        $totalAmount = $subtotal > 0 ? ($afterDiscount + $vatAmount + $shippingFee) : 0;
 
         return [
             'subtotal' => $subtotal,
             'discountAmount' => $discountAmount,
             'afterDiscount' => $afterDiscount,
+            'vatRate' => self::VAT_RATE,
+            'vatAmount' => $vatAmount,
             'shippingFee' => $shippingFee,
             'shippingMode' => $shippingDetails['mode'],
             'shippingZoneCode' => $shippingDetails['zone_code'],

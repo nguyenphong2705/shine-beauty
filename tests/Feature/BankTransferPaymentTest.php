@@ -480,7 +480,8 @@ class BankTransferPaymentTest extends TestCase
         );
         $this->assertSame(900000, $summaryUnder['freeShippingThreshold']);
         $this->assertSame(1000, $summaryUnder['amountNeededForFreeShip']);
+        $this->assertSame(89900, $summaryUnder['vatAmount']);
         $this->assertSame(15000, $summaryUnder['shippingFee']);
-        $this->assertSame(914000, $summaryUnder['totalAmount']);
+        $this->assertSame(1003900, $summaryUnder['totalAmount']);
     }
 }

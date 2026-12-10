@@ -9,9 +9,10 @@
     $subtotal = $subtotal ?? 0;
     $discountAmount = $discountAmount ?? 0;
     $afterDiscount = $afterDiscount ?? max(0, $subtotal - $discountAmount);
+    $vatAmount = $vatAmount ?? ($subtotal > 0 ? (int) round($afterDiscount * \App\Services\CheckoutService::VAT_RATE) : 0);
     $shippingFee = $shippingFee ?? (($subtotal > 0 && $afterDiscount < $freeShippingThreshold) ? $standardShippingFee : 0);
     $amountNeededForFreeShip = $amountNeededForFreeShip ?? max(0, $freeShippingThreshold - $afterDiscount);
-    $totalAmount = $totalAmount ?? ($subtotal > 0 ? ($afterDiscount + $shippingFee) : 0);
+    $totalAmount = $totalAmount ?? ($subtotal > 0 ? ($afterDiscount + $vatAmount + $shippingFee) : 0);
     $selectedPaymentMethod = old('payment_method', 'COD');
 @endphp
 
@@ -21,7 +22,8 @@
             $successItemsSubtotal = $successOrder->items->sum(fn($i) => $i->price * $i->quantity);
             $successDiscount = $successOrder->discount_amount ?? 0;
             $successAfterDiscount = max(0, $successItemsSubtotal - $successDiscount);
-            $successShippingFee = max(0, $successOrder->total_amount - $successAfterDiscount);
+            $successVatAmount = $successItemsSubtotal > 0 ? (int) round($successAfterDiscount * \App\Services\CheckoutService::VAT_RATE) : 0;
+            $successShippingFee = max(0, $successOrder->total_amount - $successAfterDiscount - $successVatAmount);
             $successPaymentLabel = match($successOrder->payment_method) {
                 'BANK_TRANSFER' => 'Chuyển khoản Ngân hàng tự động (VietQR + SePay)',
                 'MOMO_QR' => 'Ví điện tử MoMo (Mã QR MoMo)',
@@ -264,6 +266,10 @@
                                 <span>-{{ number_format($successDiscount, 0, ',', '.') }}₫</span>
                             </div>
                         @endif
+                        <div class="flex justify-between text-xs text-stone-500">
+                            <span>Thuế VAT (10%):</span>
+                            <span class="font-semibold text-stone-700">+{{ number_format($successVatAmount, 0, ',', '.') }}₫</span>
+                        </div>
                         <div class="flex justify-between text-xs text-stone-500">
                             <span>Phí vận chuyển toàn quốc:</span>
                             @if($successShippingFee > 0)
@@ -709,6 +715,10 @@
                                 </div>
                             @endif
                             <div class="flex justify-between items-center text-stone-500">
+                                <span>Phí VAT (10%)</span>
+                                <span id="summary-vat-amount-text" class="font-semibold text-stone-700">+{{ number_format($vatAmount, 0, ',', '.') }}₫</span>
+                            </div>
+                            <div class="flex justify-between items-center text-stone-500">
                                 <div>
                                     <span>Phí vận chuyển</span>
                                     <span id="summary-shipping-zone-sub" class="block text-[11px] text-stone-400">
@@ -1000,6 +1010,7 @@
     // Chuyển đổi phương thức thanh toán (COD / BANK_TRANSFER / MOMO_QR)
     let checkoutTotalAmount = {{ (int) $totalAmount }};
     const checkoutAfterDiscount = {{ (int) $afterDiscount }};
+    const checkoutVatAmount = {{ (int) $vatAmount }};
     const freeShippingThreshold = {{ (int) $freeShippingThreshold }};
     let currentBankCode = 'VCB';
     let currentBankAcc = '1029384756';
@@ -1475,7 +1486,7 @@
             const dist = districtSelect ? districtSelect.value : '';
             const details = computeShippingDetails(prov, dist, mode);
 
-            checkoutTotalAmount = checkoutAfterDiscount + details.fee;
+            checkoutTotalAmount = checkoutAfterDiscount + checkoutVatAmount + details.fee;
 
             const zoneBadge = document.getElementById('active-shipping-zone-badge');
             if (zoneBadge) zoneBadge.textContent = details.shortZone;
