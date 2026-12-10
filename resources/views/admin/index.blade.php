@@ -215,6 +215,9 @@
             <a href="{{ route('admin.reviews.index') }}" class="px-3 py-1.5 rounded-xl whitespace-nowrap transition {{ $activePage === 'reviews' ? 'bg-sage-500 text-white shadow-sm' : 'bg-stone-800/80 text-stone-300' }}">
                 💬 Bình Luận ({{ isset($allReviews) ? $allReviews->count() : 0 }})
             </a>
+            <a href="{{ route('admin.chats.index') }}" class="px-3 py-1.5 rounded-xl whitespace-nowrap transition {{ $activePage === 'chats' ? 'bg-sage-500 text-white shadow-sm' : 'bg-stone-800/80 text-stone-300' }}">
+                🎧 Chat Hỗ Trợ ({{ $unreadChatsCount ?? 0 }})
+            </a>
         </div>
     </header>
 
@@ -279,6 +282,13 @@
                             <span class="truncate">6. Quản Lý Bình Luận</span>
                         </span>
                         <span class="flex-shrink-0 min-w-[26px] text-center text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded-full {{ $activePage === 'reviews' ? 'bg-white/20 text-white' : 'bg-stone-800 text-sage-300' }}">{{ isset($allReviews) ? $allReviews->count() : 0 }}</span>
+                    </a>
+                    <a href="{{ route('admin.chats.index') }}" title="7. Hỗ Trợ Chat Khách Hàng" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl transition {{ $activePage === 'chats' ? 'bg-sage-500 text-white shadow-sm' : 'text-stone-300 hover:bg-stone-800 hover:text-white' }}">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                            <span class="flex-shrink-0">🎧</span>
+                            <span class="truncate">7. Hỗ Trợ Chat</span>
+                        </span>
+                        <span class="flex-shrink-0 min-w-[26px] text-center text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded-full {{ ($unreadChatsCount ?? 0) > 0 ? 'bg-red-500 text-white' : ($activePage === 'chats' ? 'bg-white/20 text-white' : 'bg-stone-800 text-sage-300') }}">{{ $unreadChatsCount ?? 0 }}</span>
                     </a>
                 </nav>
             </div>
@@ -1700,6 +1710,10 @@
                 @endforelse
             </div>
         </section>
+        @endif
+
+        @if($activePage === 'chats')
+            @include('admin._chats')
         @endif
         </div>
         </main>

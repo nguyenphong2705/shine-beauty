@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CustomerAuthController;
 use App\Http\Controllers\HomeController;
@@ -576,6 +577,16 @@ Route::post('/quan-tri/giao-dich-thanh-toan/{transaction}/doi-soat', [AdminContr
 // --- Quản lý Bình luận & Đánh giá Sản phẩm ---
 Route::get('/quan-tri/binh-luan', [AdminController::class, 'reviews'])->name('admin.reviews.index');
 Route::delete('/quan-tri/binh-luan/{review}', [AdminController::class, 'destroyReview'])->name('admin.reviews.destroy');
+
+// Quản lý Tin nhắn / Box Chat Hỗ Trợ Khách Hàng (Admin)
+Route::get('/quan-tri/tin-nhan', [AdminController::class, 'chats'])->name('admin.chats.index');
+Route::get('/quan-tri/tin-nhan/danh-sach', [ChatController::class, 'adminConversations'])->name('admin.chats.conversations');
+Route::get('/quan-tri/tin-nhan/{conversation}', [ChatController::class, 'adminMessages'])->name('admin.chats.messages');
+Route::post('/quan-tri/tin-nhan/{conversation}', [ChatController::class, 'adminSend'])->name('admin.chats.send');
+
+// Box Chat Hỗ Trợ Khách Hàng (Khách vãng lai & Khách đã đăng nhập)
+Route::get('/ho-tro/tin-nhan', [ChatController::class, 'fetch'])->name('chat.fetch');
+Route::post('/ho-tro/tin-nhan', [ChatController::class, 'send'])->name('chat.send');
 
 /**
  * Xóa một đơn hàng khỏi hệ thống quản trị.

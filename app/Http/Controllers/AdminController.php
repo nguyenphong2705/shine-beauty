@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\ChatConversation;
 use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Payment;
@@ -126,6 +127,11 @@ class AdminController extends Controller
     public function reviews(Request $request)
     {
         return $this->renderAdminPage($request, 'reviews');
+    }
+
+    public function chats(Request $request)
+    {
+        return $this->renderAdminPage($request, 'chats');
     }
 
     /**
@@ -380,6 +386,10 @@ class AdminController extends Controller
             return true;
         })->values();
 
+        $unreadChatsCount = Schema::hasTable('chat_conversations')
+            ? (int) ChatConversation::sum('unread_admin_count')
+            : 0;
+
         return view('admin.index', compact(
             'activePage',
             'allOrders',
@@ -407,6 +417,7 @@ class AdminController extends Controller
             'reviewSearch',
             'reviewRating',
             'reviewVerified',
+            'unreadChatsCount',
             'stats'
         ));
     }
