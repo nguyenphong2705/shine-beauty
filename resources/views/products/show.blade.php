@@ -35,7 +35,7 @@
                     "@@type": "ListItem",
                     "position": 2,
                     "name": "{{ $product->category->name }}",
-                    "item": "{{ route('products.index', ['category' => $product->category->slug]) }}"
+                    "item": "{{ route('products.index', ['danh-muc' => $product->category->slug]) }}"
                 },
                 {
                     "@@type": "ListItem",
@@ -81,7 +81,7 @@
     <nav class="flex flex-wrap items-center gap-2 text-xs text-stone-500">
         <a href="{{ route('home') }}" class="hover:text-sage-600">Trang chủ</a>
         <span>/</span>
-        <a href="{{ route('products.index', ['category' => $product->category->slug]) }}" class="hover:text-sage-600">
+        <a href="{{ route('products.index', ['danh-muc' => $product->category->slug]) }}" class="hover:text-sage-600">
             {{ $product->category->name }}
         </a>
         <span>/</span>

@@ -19,7 +19,7 @@
         <!-- Sidebar Filter Form (hoạt động cả khi tắt JS: submit GET thông thường) -->
         <aside class="lg:col-span-3">
             @php
-                $hasActiveFilters = !empty($filters['category']) || !empty($filters['brand']) || !empty($filters['skin_type']) || !empty($filters['min_price']) || !empty($filters['max_price']) || ($filters['sort'] ?? 'newest') !== 'newest';
+                $hasActiveFilters = !empty($filters['category']) || !empty($filters['brand']) || !empty($filters['skin_type']) || !empty($filters['min_price']) || !empty($filters['max_price']) || ($filters['sort'] ?? 'moi-nhat') !== 'moi-nhat';
             @endphp
             <form id="product-filter-form" action="{{ route('products.index') }}" method="GET" class="bg-white p-4 sm:p-6 rounded-3xl border border-sage-100 shadow-xs space-y-4 sm:space-y-6 lg:sticky lg:top-28">
                 <div class="flex items-center justify-between pb-3 sm:pb-4 border-b border-sage-100 gap-2">
@@ -37,7 +37,7 @@
                 <!-- Search Input (Luôn hiển thị trên mọi thiết bị) -->
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Tìm theo tên / Hoạt chất</label>
-                    <input type="text" name="search" value="{{ $filters['search'] }}" maxlength="100" placeholder="VD: Niacinamide, BHA, Son..." class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7] focus:outline-none focus:ring-2 focus:ring-sage-300">
+                    <input type="text" name="tim-kiem" value="{{ $filters['search'] }}" maxlength="100" placeholder="VD: Niacinamide, BHA, Son..." class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7] focus:outline-none focus:ring-2 focus:ring-sage-300">
                 </div>
 
                 <!-- Các trường lọc mở rộng: Trên Mobile/Tablet có thể đóng/mở gọn gàng, trên Desktop luôn hiển thị -->
@@ -46,7 +46,7 @@
                         <!-- Category Filter (slug) -->
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Danh mục mỹ phẩm</label>
-                            <select name="category" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
+                            <select name="danh-muc" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
                                 <option value="">Tất cả danh mục</option>
                                 @foreach($categories as $cat)
                                     <option value="{{ $cat->slug }}" {{ $filters['category'] === $cat->slug ? 'selected' : '' }}>
@@ -59,7 +59,7 @@
                         <!-- Brand Filter (slug) -->
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Thương hiệu</label>
-                            <select name="brand" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
+                            <select name="thuong-hieu" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
                                 <option value="">Tất cả thương hiệu</option>
                                 @foreach($brands as $b)
                                     @php $brandSlug = \Illuminate\Support\Str::slug($b->name); @endphp
@@ -74,7 +74,7 @@
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Loại da phù hợp</label>
                             @php $skinOptions = ['Da dầu', 'Da khô', 'Da nhạy cảm', 'Mọi loại da']; @endphp
-                            <select name="skin_type" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
+                            <select name="loai-da" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
                                 <option value="">Tất cả</option>
                                 @foreach($skinOptions as $skin)
                                     <option value="{{ $skin }}" {{ $filters['skin_type'] === $skin ? 'selected' : '' }}>{{ $skin }}</option>
@@ -85,21 +85,21 @@
                         <!-- Sort -->
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Sắp xếp</label>
-                            <select name="sort" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
-                                <option value="newest" {{ $filters['sort'] === 'newest' ? 'selected' : '' }}>Mới nhất</option>
-                                <option value="price_asc" {{ $filters['sort'] === 'price_asc' ? 'selected' : '' }}>Giá tăng dần</option>
-                                <option value="price_desc" {{ $filters['sort'] === 'price_desc' ? 'selected' : '' }}>Giá giảm dần</option>
-                                <option value="name_asc" {{ $filters['sort'] === 'name_asc' ? 'selected' : '' }}>Tên A → Z</option>
+                            <select name="sap-xep" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
+                                <option value="moi-nhat" {{ $filters['sort'] === 'moi-nhat' ? 'selected' : '' }}>Mới nhất</option>
+                                <option value="gia-tang-dan" {{ $filters['sort'] === 'gia-tang-dan' ? 'selected' : '' }}>Giá tăng dần</option>
+                                <option value="gia-giam-dan" {{ $filters['sort'] === 'gia-giam-dan' ? 'selected' : '' }}>Giá giảm dần</option>
+                                <option value="ten-a-z" {{ $filters['sort'] === 'ten-a-z' ? 'selected' : '' }}>Tên A → Z</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- Price Range Filter (min_price / max_price) -->
+                    <!-- Price Range Filter (gia-tu / gia-den) -->
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Khoảng giá (₫)</label>
                         <div class="grid grid-cols-2 gap-2">
-                            <input type="number" name="min_price" min="0" step="10000" value="{{ $filters['min_price'] }}" placeholder="Từ" class="w-full px-3 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
-                            <input type="number" name="max_price" min="0" step="10000" value="{{ $filters['max_price'] }}" placeholder="Đến" class="w-full px-3 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
+                            <input type="number" name="gia-tu" min="0" step="10000" value="{{ $filters['min_price'] }}" placeholder="Từ" class="w-full px-3 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
+                            <input type="number" name="gia-den" min="0" step="10000" value="{{ $filters['max_price'] }}" placeholder="Đến" class="w-full px-3 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
                         </div>
                     </div>
 
@@ -130,9 +130,24 @@
     const results = document.getElementById('product-results');
     if (!form || !results || !window.history || !window.fetch) return;
 
-    const FILTER_KEYS = ['search', 'category', 'brand', 'skin_type', 'min_price', 'max_price', 'sort'];
-    const LEGACY_KEYS = ['price_range'];
-    const DEFAULTS = { sort: 'newest' };
+    const FILTER_KEYS = ['tim-kiem', 'danh-muc', 'thuong-hieu', 'loai-da', 'gia-tu', 'gia-den', 'sap-xep'];
+    const LEGACY_KEY_MAP = {
+        'tim-kiem': 'search',
+        'danh-muc': 'category',
+        'thuong-hieu': 'brand',
+        'loai-da': 'skin_type',
+        'gia-tu': 'min_price',
+        'gia-den': 'max_price',
+        'sap-xep': 'sort',
+    };
+    const LEGACY_SORT_MAP = {
+        'newest': 'moi-nhat',
+        'price_asc': 'gia-tang-dan',
+        'price_desc': 'gia-giam-dan',
+        'name_asc': 'ten-a-z',
+    };
+    const LEGACY_KEYS = ['price_range', 'search', 'category', 'brand', 'skin_type', 'min_price', 'max_price', 'sort', 'page'];
+    const DEFAULTS = { 'sap-xep': 'moi-nhat' };
     let lastLoadedQuery = normalizeQuery(new URLSearchParams(window.location.search));
     let controller = null;
     let debounceTimer = null;
@@ -157,7 +172,7 @@
                 params.set(key, value);
             }
         });
-        if (resetPage) params.delete('page');
+        if (resetPage) params.delete('trang');
         return url;
     }
 
@@ -167,7 +182,10 @@
         FILTER_KEYS.forEach(key => {
             const el = form.elements[key];
             if (!el) return;
-            const value = params.get(key) ?? DEFAULTS[key] ?? '';
+            let value = params.get(key) ?? params.get(LEGACY_KEY_MAP[key]) ?? DEFAULTS[key] ?? '';
+            if (key === 'sap-xep' && LEGACY_SORT_MAP[value]) {
+                value = LEGACY_SORT_MAP[value];
+            }
             if (el.tagName === 'SELECT') {
                 const exists = Array.from(el.options).some(o => o.value === value);
                 el.value = exists ? value : (DEFAULTS[key] ?? '');

@@ -28,8 +28,14 @@ class ProductController extends Controller
     /** Số sản phẩm mỗi trang */
     private const PER_PAGE = 12;
 
-    /** Các giá trị hợp lệ cho tham số sort */
-    private const SORT_OPTIONS = ['newest', 'price_asc', 'price_desc', 'name_asc'];
+    /** Các giá trị hợp lệ cho tham số sắp xếp (và mapping từ giá trị cũ) */
+    private const SORT_OPTIONS = ['moi-nhat', 'gia-tang-dan', 'gia-giam-dan', 'ten-a-z'];
+    private const LEGACY_SORT_MAP = [
+        'newest' => 'moi-nhat',
+        'price_asc' => 'gia-tang-dan',
+        'price_desc' => 'gia-giam-dan',
+        'name_asc' => 'ten-a-z',
+    ];
 
     /** Các giá trị hợp lệ cho skin_type */
     private const SKIN_TYPES = ['Da dầu', 'Da khô', 'Da nhạy cảm', 'Mọi loại da'];
@@ -37,8 +43,8 @@ class ProductController extends Controller
     /**
      * Danh sách sản phẩm + bộ lọc qua Query Parameters.
      *
-     * Hỗ trợ: category (slug), brand (slug/tên/id), skin_type, min_price, max_price,
-     * price_range (tương thích cũ), sort, search, page.
+     * Hỗ trợ: danh-muc (slug), thuong-hieu (slug/tên/id), loai-da, gia-tu, gia-den,
+     * sap-xep, tim-kiem, trang (và vẫn tương thích ngược với các tham số tiếng Anh cũ).
      *
      * Cùng một endpoint `/san-pham` phục vụ 3 kiểu phản hồi (không tạo route trùng lặp):
      *  - Trình duyệt thường       → trang HTML đầy đủ (F5 / chia sẻ URL vẫn đúng bộ lọc)
@@ -106,17 +112,22 @@ class ProductController extends Controller
 
         // Sort
         match ($filters['sort']) {
-            'price_asc' => $query->orderByRaw('COALESCE(sale_price, price) ASC')->orderBy('id'),
-            'price_desc' => $query->orderByRaw('COALESCE(sale_price, price) DESC')->orderBy('id'),
-            'name_asc' => $query->orderBy('name')->orderBy('id'),
+            'gia-tang-dan' => $query->orderByRaw('COALESCE(sale_price, price) ASC')->orderBy('id'),
+            'gia-giam-dan' => $query->orderByRaw('COALESCE(sale_price, price) DESC')->orderBy('id'),
+            'ten-a-z' => $query->orderBy('name')->orderBy('id'),
             default => $query->latest()->orderByDesc('id'),
         };
 
-        $products = $query->paginate(self::PER_PAGE)->withQueryString();
+        $requestedPage = $request->query('trang') ?? $request->query('page');
+        $currentPage = (is_string($requestedPage) && ctype_digit($requestedPage) && (int) $requestedPage > 0)
+            ? (int) $requestedPage
+            : null;
+
+        $products = $query->paginate(self::PER_PAGE, ['*'], 'trang', $currentPage)->withQueryString();
 
         // Trang vượt quá số trang thực tế → về trang cuối có dữ liệu
         if ($products->isEmpty() && $products->currentPage() > 1 && $products->lastPage() >= 1 && $products->total() > 0) {
-            $products = $query->paginate(self::PER_PAGE, ['*'], 'page', $products->lastPage())->withQueryString();
+            $products = $query->paginate(self::PER_PAGE, ['*'], 'trang', $products->lastPage())->withQueryString();
         }
 
         // REST API JSON
@@ -167,8 +178,8 @@ class ProductController extends Controller
      */
     private function sanitizeFilters(Request $request, $categories, $brands): array
     {
-        $str = function (string $key, int $max = 100): ?string {
-            $v = request()->query($key);
+        $str = function (string $key, int $max = 100) use ($request): ?string {
+            $v = $request->query($key);
             if (!is_string($v)) {
                 return null;
             }
@@ -176,8 +187,18 @@ class ProductController extends Controller
             return ($v === '' || mb_strlen($v) > $max) ? null : $v;
         };
 
-        // category: slug (a-z0-9-). Hỗ trợ ID số cũ → quy đổi sang slug.
-        $category = $str('category');
+        $firstParam = function (array $keys, int $max = 100) use ($str): ?string {
+            foreach ($keys as $key) {
+                $val = $str($key, $max);
+                if ($val !== null) {
+                    return $val;
+                }
+            }
+            return null;
+        };
+
+        // danh-muc (fallback category): slug (a-z0-9-). Hỗ trợ ID số cũ → quy đổi sang slug.
+        $category = $firstParam(['danh-muc', 'category']);
         if ($category === 'ALL') {
             $category = null;
         } elseif ($category !== null && ctype_digit($category)) {
@@ -186,8 +207,8 @@ class ProductController extends Controller
             $category = Str::slug($category) ?: null;
         }
 
-        // brand: slug. Hỗ trợ tên / ID cũ → quy đổi sang slug.
-        $brand = $str('brand');
+        // thuong-hieu (fallback brand): slug. Hỗ trợ tên / ID cũ → quy đổi sang slug.
+        $brand = $firstParam(['thuong-hieu', 'brand']);
         if ($brand === 'ALL') {
             $brand = null;
         } elseif ($brand !== null && ctype_digit($brand)) {
@@ -197,7 +218,7 @@ class ProductController extends Controller
             $brand = Str::slug($brand) ?: null;
         }
 
-        $skinType = $str('skin_type');
+        $skinType = $firstParam(['loai-da', 'skin_type']);
         if (!in_array($skinType, self::SKIN_TYPES, true)) {
             $skinType = null;
         }
@@ -208,8 +229,8 @@ class ProductController extends Controller
             }
             return min((int) $v, 1_000_000_000);
         };
-        $minPrice = $toPrice($str('min_price', 12));
-        $maxPrice = $toPrice($str('max_price', 12));
+        $minPrice = $toPrice($firstParam(['gia-tu', 'min_price'], 12));
+        $maxPrice = $toPrice($firstParam(['gia-den', 'max_price'], 12));
 
         // Tương thích tham số price_range cũ (link từ trang chủ / bookmark cũ)
         if ($minPrice === null && $maxPrice === null) {
@@ -223,12 +244,15 @@ class ProductController extends Controller
             [$minPrice, $maxPrice] = [$maxPrice, $minPrice];
         }
 
-        $sort = $str('sort');
+        $sort = $firstParam(['sap-xep', 'sort']);
+        if ($sort !== null && isset(self::LEGACY_SORT_MAP[$sort])) {
+            $sort = self::LEGACY_SORT_MAP[$sort];
+        }
         if (!in_array($sort, self::SORT_OPTIONS, true)) {
-            $sort = 'newest';
+            $sort = 'moi-nhat';
         }
 
-        $search = mb_substr((string) ($str('search', 255) ?? ''), 0, 100);
+        $search = mb_substr((string) ($firstParam(['tim-kiem', 'search'], 255) ?? ''), 0, 100);
 
         return [
             'category' => $category,

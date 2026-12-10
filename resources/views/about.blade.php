@@ -169,7 +169,7 @@
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5">
                 @foreach($brands as $brand)
-                    <a href="{{ route('products.index', ['brand' => $brand->id]) }}" class="flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl bg-[#F5FAF7] hover:bg-sage-50 border border-sage-100 transition group text-center">
+                    <a href="{{ route('products.index', ['thuong-hieu' => \Illuminate\Support\Str::slug($brand->name)]) }}" class="flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl bg-[#F5FAF7] hover:bg-sage-50 border border-sage-100 transition group text-center">
                         <span class="font-serif text-base sm:text-lg font-bold text-stone-800 group-hover:text-sage-600">{{ $brand->name }}</span>
                         <span class="text-[11px] sm:text-xs text-stone-500 mt-1">Xuất xứ: {{ $brand->origin }}</span>
                         <span class="text-[11px] font-semibold text-sage-600 mt-1.5">{{ $brand->products_count ?? 0 }} sản phẩm →</span>
@@ -179,7 +179,7 @@
 
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 pt-2">
                 @foreach($categories as $cat)
-                    <a href="{{ route('products.index', ['category' => $cat->slug]) }}" class="group relative h-40 sm:h-48 rounded-2xl overflow-hidden border border-sage-100 shadow-xs">
+                    <a href="{{ route('products.index', ['danh-muc' => $cat->slug]) }}" class="group relative h-40 sm:h-48 rounded-2xl overflow-hidden border border-sage-100 shadow-xs">
                         <img src="{{ $cat->image }}" alt="{{ $cat->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-900/20 to-transparent flex flex-col justify-end p-4">
                             <h3 class="font-serif text-base sm:text-lg font-bold text-white group-hover:text-sage-200 transition">{{ $cat->name }}</h3>

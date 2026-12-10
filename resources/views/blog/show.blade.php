@@ -167,7 +167,7 @@
                     @endforeach
                 </div>
 
-                <a href="{{ route('products.index', ['category' => $post['related_category_slug'] ?? 'cham-soc-da']) }}"
+                <a href="{{ route('products.index', ['danh-muc' => $post['related_category_slug'] ?? 'cham-soc-da']) }}"
                    class="block text-center text-xs font-bold bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 py-2.5 rounded-2xl transition">
                     Xem thêm sản phẩm liên quan →
                 </a>

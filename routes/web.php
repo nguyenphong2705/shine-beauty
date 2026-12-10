@@ -96,7 +96,7 @@ Route::get('/sitemap.xml', function () {
     // Các danh mục sản phẩm
     foreach ($categories as $cat) {
         $xml .= "  <url>\n";
-        $xml .= '    <loc>' . htmlspecialchars(route('products.index', ['category' => $cat->slug]), ENT_XML1) . "</loc>\n";
+        $xml .= '    <loc>' . htmlspecialchars(route('products.index', ['danh-muc' => $cat->slug]), ENT_XML1) . "</loc>\n";
         $xml .= "    <changefreq>weekly</changefreq>\n";
         $xml .= "    <priority>0.8</priority>\n";
         $xml .= "  </url>\n";
@@ -150,7 +150,7 @@ Route::get('/robots.txt', function () {
  * - Phương thức: GET
  * - Đường dẫn: /san-pham
  * - Controller: ProductController@index
- * - Bộ lọc hỗ trợ: category, brand, skin_type, min_price, max_price, sort, search.
+ * - Bộ lọc hỗ trợ: danh-muc, thuong-hieu, loai-da, gia-tu, gia-den, sap-xep, tim-kiem, trang.
  * - Hỗ trợ: Trả về trang HTML đầy đủ, Partial HTML (AJAX), hoặc JSON REST API.
  */
 Route::get('/san-pham', [ProductController::class, 'index'])->name('products.index');

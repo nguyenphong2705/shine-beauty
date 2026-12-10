@@ -6,7 +6,9 @@ RUN apt-get update && apt-get install -y \
     unzip \
     libpq-dev \
     libzip-dev \
-    && docker-php-ext-install pdo pdo_pgsql zip opcache
+    && docker-php-ext-install pdo pdo_pgsql zip opcache \
+    && pecl install redis \
+    && docker-php-ext-enable redis
 
 # Enable PHP OPcache (including CLI for php artisan serve)
 RUN { \

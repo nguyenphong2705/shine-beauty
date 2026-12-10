@@ -72,7 +72,7 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-6">
             @foreach($categories as $cat)
-                <a href="{{ route('products.index', ['category' => $cat->slug]) }}" class="group relative h-48 sm:h-72 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-sage-100">
+                <a href="{{ route('products.index', ['danh-muc' => $cat->slug]) }}" class="group relative h-48 sm:h-72 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-sage-100">
                     <img src="{{ $cat->image }}" alt="{{ $cat->name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-900/20 to-transparent flex flex-col justify-end p-3.5 sm:p-6">
                         <h3 class="font-serif text-base sm:text-2xl font-bold text-white group-hover:text-sage-200 transition leading-snug">{{ $cat->name }}</h3>
@@ -222,7 +222,7 @@
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
                 @foreach($brands as $brand)
-                    <a href="{{ route('products.index', ['brand' => $brand->name]) }}" class="flex flex-col items-center justify-center p-4 sm:p-6 rounded-2xl bg-[#F5FAF7] hover:bg-sage-50/70 border border-sage-100/80 transition group text-center">
+                    <a href="{{ route('products.index', ['thuong-hieu' => \Illuminate\Support\Str::slug($brand->name)]) }}" class="flex flex-col items-center justify-center p-4 sm:p-6 rounded-2xl bg-[#F5FAF7] hover:bg-sage-50/70 border border-sage-100/80 transition group text-center">
                         <span class="font-serif text-base sm:text-xl font-bold text-stone-800 group-hover:text-sage-600">{{ $brand->name }}</span>
                         <span class="text-[11px] sm:text-xs text-stone-400 mt-1">Xuất xứ: {{ $brand->origin }}</span>
                     </a>

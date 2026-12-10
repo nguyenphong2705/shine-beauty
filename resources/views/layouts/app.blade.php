@@ -77,7 +77,7 @@
                 },
                 "potentialAction": {
                     "@@type": "SearchAction",
-                    "target": "{{ route('products.index') }}?search={search_term_string}",
+                    "target": "{{ route('products.index') }}?tim-kiem={search_term_string}",
                     "query-input": "required name=search_term_string"
                 }
             }
@@ -141,8 +141,8 @@
                 <!-- Menu Điều Hướng Chính (Desktop Navigation: >= 1024px) -->
                 <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium flex-shrink-0">
                     <a href="{{ route('home') }}" class="whitespace-nowrap {{ request()->routeIs('home') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Trang Chủ') }}</a>
-                    <a href="{{ route('products.index') }}" class="whitespace-nowrap {{ request()->routeIs('products.*') && !request('category') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Sản Phẩm') }}</a>
-                    <a href="{{ route('products.index', ['category' => 'cham-soc-da']) }}" class="whitespace-nowrap {{ request('category') === 'cham-soc-da' ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Chăm Sóc Da') }}</a>
+                    <a href="{{ route('products.index') }}" class="whitespace-nowrap {{ request()->routeIs('products.*') && !request('danh-muc') && !request('category') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Sản Phẩm') }}</a>
+                    <a href="{{ route('products.index', ['danh-muc' => 'cham-soc-da']) }}" class="whitespace-nowrap {{ request('danh-muc', request('category')) === 'cham-soc-da' ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Chăm Sóc Da') }}</a>
                     <a href="{{ route('blog.index') }}" class="whitespace-nowrap {{ request()->routeIs('blog.*') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Blog Làm Đẹp') }}</a>
                     <a href="{{ route('about') }}" class="whitespace-nowrap {{ request()->routeIs('about') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Về Chúng Tôi') }}</a>
                     <a href="{{ route('orders.track') }}" class="whitespace-nowrap {{ request()->routeIs('orders.track') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Tra Cứu Đơn Hàng') }}</a>
@@ -219,10 +219,10 @@
                 <a href="{{ route('home') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('home') ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
                     {{ __('Trang Chủ') }}
                 </a>
-                <a href="{{ route('products.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('products.*') && !request('category') ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
+                <a href="{{ route('products.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('products.*') && !request('danh-muc') && !request('category') ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
                     {{ __('Sản Phẩm') }}
                 </a>
-                <a href="{{ route('products.index', ['category' => 'cham-soc-da']) }}" class="px-3 py-1.5 rounded-full transition {{ request('category') === 'cham-soc-da' ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
+                <a href="{{ route('products.index', ['danh-muc' => 'cham-soc-da']) }}" class="px-3 py-1.5 rounded-full transition {{ request('danh-muc', request('category')) === 'cham-soc-da' ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
                     {{ __('Chăm Sóc Da') }}
                 </a>
                 <a href="{{ route('blog.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('blog.*') ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
@@ -245,10 +245,10 @@
                     <a href="{{ route('products.index') }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
                         <span>✨</span> <span>{{ __('Tất Cả Sản Phẩm') }}</span>
                     </a>
-                    <a href="{{ route('products.index', ['category' => 'cham-soc-da']) }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
+                    <a href="{{ route('products.index', ['danh-muc' => 'cham-soc-da']) }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
                         <span>🌿</span> <span>{{ __('Chăm Sóc Da') }}</span>
                     </a>
-                    <a href="{{ route('products.index', ['category' => 'trang-diem']) }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
+                    <a href="{{ route('products.index', ['danh-muc' => 'trang-diem']) }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
                         <span>💄</span> <span>Trang Điểm</span>
                     </a>
                     <a href="{{ route('blog.index') }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
@@ -828,10 +828,10 @@
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-widest text-sage-400 mb-3">Danh Mục Làm Đẹp</h4>
                 <ul class="space-y-2 text-xs text-stone-400">
-                    <li><a href="{{ route('products.index', ['category' => 'cham-soc-da']) }}" class="hover:text-white">Chăm sóc da chuyên sâu</a></li>
-                    <li><a href="{{ route('products.index', ['category' => 'trang-diem']) }}" class="hover:text-white">Trang điểm cao cấp</a></li>
-                    <li><a href="{{ route('products.index', ['category' => 'cham-soc-co-the']) }}" class="hover:text-white">Chăm sóc cơ thể</a></li>
-                    <li><a href="{{ route('products.index', ['category' => 'nuoc-hoa']) }}" class="hover:text-white">Nước hoa chính hãng</a></li>
+                    <li><a href="{{ route('products.index', ['danh-muc' => 'cham-soc-da']) }}" class="hover:text-white">Chăm sóc da chuyên sâu</a></li>
+                    <li><a href="{{ route('products.index', ['danh-muc' => 'trang-diem']) }}" class="hover:text-white">Trang điểm cao cấp</a></li>
+                    <li><a href="{{ route('products.index', ['danh-muc' => 'cham-soc-co-the']) }}" class="hover:text-white">Chăm sóc cơ thể</a></li>
+                    <li><a href="{{ route('products.index', ['danh-muc' => 'nuoc-hoa']) }}" class="hover:text-white">Nước hoa chính hãng</a></li>
                     <li><a href="{{ route('blog.index') }}" class="hover:text-white">Blog mỹ phẩm &amp; chăm sóc da</a></li>
                     <li><a href="{{ route('about') }}" class="hover:text-white">Về Chúng Tôi</a></li>
                 </ul>
@@ -839,10 +839,10 @@
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-widest text-sage-400 mb-3">Theo Loại Da</h4>
                 <ul class="space-y-2 text-xs text-stone-400">
-                    <li><a href="{{ route('products.index', ['skin_type' => 'Da dầu']) }}" class="hover:text-white">Da dầu & Lỗ chân lông to</a></li>
-                    <li><a href="{{ route('products.index', ['skin_type' => 'Da khô']) }}" class="hover:text-white">Da khô & Thiếu ẩm</a></li>
-                    <li><a href="{{ route('products.index', ['skin_type' => 'Da nhạy cảm']) }}" class="hover:text-white">Da nhạy cảm & Phục hồi B5</a></li>
-                    <li><a href="{{ route('products.index', ['skin_type' => 'Mọi loại da']) }}" class="hover:text-white">Mọi loại da</a></li>
+                    <li><a href="{{ route('products.index', ['loai-da' => 'Da dầu']) }}" class="hover:text-white">Da dầu & Lỗ chân lông to</a></li>
+                    <li><a href="{{ route('products.index', ['loai-da' => 'Da khô']) }}" class="hover:text-white">Da khô & Thiếu ẩm</a></li>
+                    <li><a href="{{ route('products.index', ['loai-da' => 'Da nhạy cảm']) }}" class="hover:text-white">Da nhạy cảm & Phục hồi B5</a></li>
+                    <li><a href="{{ route('products.index', ['loai-da' => 'Mọi loại da']) }}" class="hover:text-white">Mọi loại da</a></li>
                 </ul>
             </div>
             <div>
