@@ -1,23 +1,19 @@
 {
   "version": 2,
   "framework": null,
-  "outputDirectory": "public",
   "functions": {
     "api/index.php": {
-      "runtime": "vercel-php@0.7.1"
+      "runtime": "vercel-php@0.7.3"
     }
   },
   "routes": [
     {
-      "handle": "filesystem"
+      "src": "/(css|js|images|uploads|build)/(.*)",
+      "dest": "/public/$1/$2"
     },
     {
-      "src": "/build/(.*)",
-      "dest": "/public/build/$1"
-    },
-    {
-      "src": "/(css|js|images|uploads|favicon\\.ico|favicon\\.png|logo\\.png|logo-footer\\.png|logo-menu\\.svg|robots\\.txt)(.*)",
-      "dest": "/public/$1$2"
+      "src": "/(favicon\\..*|logo.*\\.(?:png|svg)|robots\\.txt)",
+      "dest": "/public/$1"
     },
     {
       "src": "/(.*)",
@@ -26,7 +22,7 @@
   ],
   "env": {
     "APP_ENV": "production",
-    "APP_DEBUG": "false",
+    "APP_DEBUG": "true",
     "APP_CONFIG_CACHE": "/tmp/config.php",
     "APP_EVENTS_CACHE": "/tmp/events.php",
     "APP_PACKAGES_CACHE": "/tmp/packages.php",
