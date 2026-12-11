@@ -10,6 +10,7 @@ use App\Http\Controllers\CustomerAuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Models\Category;
+use App\Models\Coupon;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
@@ -46,6 +47,14 @@ Route::get('/ngon-ngu/{locale}', function (string $locale) {
     }
     return redirect()->back();
 })->name('lang.switch');
+
+Route::get('/uu-dai', function () {
+    $coupons = Coupon::query()->where('is_active', true)
+        ->whereDate('expires_at', '>=', today())
+        ->orderByDesc('discount_percent')->get();
+
+    return view('offers', compact('coupons'));
+})->name('offers.index');
 
 /**
  * Trang chủ website bán hàng mỹ phẩm Shine Beauty.

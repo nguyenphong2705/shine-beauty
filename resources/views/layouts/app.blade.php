@@ -124,93 +124,71 @@
          ===================================================================== -->
     <header role="banner" class="sticky top-0 z-40 bg-[#F5FAF7]/95 backdrop-blur-md border-b border-sage-100">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+            <div class="flex items-center h-16 sm:h-20 gap-2">
                 <!-- Logo Thương Hiệu -->
                 <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 group min-w-0 flex-shrink-0" aria-label="SHINE Beauty - Trang chủ">
                     <img src="{{ asset('logo.png') }}?v=4" alt="SHINE Beauty Logo" width="64" height="64" class="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 object-contain drop-shadow-xs group-hover:scale-105 transition flex-shrink-0">
                     <div class="min-w-0">
-                        <span class="font-serif text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight text-stone-800 block leading-tight truncate">
-                            SHINE <span class="text-sage-500 font-normal italic">Beauty</span>
-                        </span>
-                        <p class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.2em] text-stone-400 -mt-0.5 truncate">
-                            Luxury Cosmetics
-                        </p>
+                        <span class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-stone-800 block leading-none">SHINE</span>
+                        <span class="font-serif text-base sm:text-xl text-sage-500 italic block leading-none ml-3">Beauty</span>
                     </div>
                 </a>
 
                 <!-- Menu Điều Hướng Chính (Desktop Navigation: >= 1024px) -->
-                <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium flex-shrink-0">
+                <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium flex-shrink-0 lg:ml-6 xl:ml-8">
                     <a href="{{ route('home') }}" class="whitespace-nowrap {{ request()->routeIs('home') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Trang Chủ') }}</a>
                     <a href="{{ route('products.index') }}" class="whitespace-nowrap {{ request()->routeIs('products.*') && !request('danh-muc') && !request('category') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Sản Phẩm') }}</a>
-                    <a href="{{ route('products.index', ['danh-muc' => 'cham-soc-da']) }}" class="whitespace-nowrap {{ request('danh-muc', request('category')) === 'cham-soc-da' ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Chăm Sóc Da') }}</a>
-                    <a href="{{ route('blog.index') }}" class="whitespace-nowrap {{ request()->routeIs('blog.*') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Blog Làm Đẹp') }}</a>
-                    <a href="{{ route('about') }}" class="whitespace-nowrap {{ request()->routeIs('about') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Về Chúng Tôi') }}</a>
-                    <a href="{{ route('orders.track') }}" class="whitespace-nowrap {{ request()->routeIs('orders.track') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Tra Cứu Đơn Hàng') }}</a>
+                    <a href="{{ route('about') }}" class="whitespace-nowrap {{ request()->routeIs('about') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Về SHINE') }}</a>
+                    <a href="{{ route('offers.index') }}" class="whitespace-nowrap {{ request()->routeIs('offers.*') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Ưu Đãi') }}</a>
                 </nav>
 
                 <!-- Cụm Chức Năng Phải: Ngôn Ngữ (VI/EN) + Hồ Sơ Khách Hàng + Giỏ Hàng + Nút Menu Mobile/Tablet -->
-                <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0 ml-auto">
                     <!-- Bộ chuyển đổi ngôn ngữ VI / EN -->
-                    <div class="inline-flex items-center rounded-full bg-white border border-sage-200 p-0.5 shadow-2xs text-[11px] sm:text-xs font-bold" role="group" aria-label="Chuyển đổi ngôn ngữ">
-                        <a href="{{ route('lang.switch', 'vi') }}"
-                           title="Tiếng Việt (Mặc định)"
-                           class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-full transition flex items-center gap-1 {{ app()->getLocale() === 'vi' ? 'bg-[#DA251D] text-white shadow-2xs' : 'text-stone-600 hover:text-[#DA251D]' }}">
-                            <svg class="w-3.5 h-2.5 sm:w-4 sm:h-3 rounded-[2px] shadow-2xs flex-shrink-0 {{ app()->getLocale() === 'vi' ? 'ring-1 ring-white/60' : '' }}" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
-                                <rect width="30" height="20" fill="#DA251D"/>
-                                <polygon points="15,4 16.47,8.52 21.22,8.52 17.38,11.31 18.85,15.83 15,13.04 11.15,15.83 12.62,11.31 8.78,8.52 13.53,8.52" fill="#FFFF00"/>
-                            </svg>
-                            <span>VI</span>
-                        </a>
-                        <a href="{{ route('lang.switch', 'en') }}"
-                           title="Switch to English (Global)"
-                           class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-full transition flex items-center gap-1 {{ app()->getLocale() === 'en' ? 'bg-[#0284C7] text-white shadow-2xs' : 'text-stone-600 hover:text-[#0284C7]' }}">
-                            <svg class="w-3.5 h-2.5 sm:w-4 sm:h-3 rounded-[2px] shadow-2xs flex-shrink-0 {{ app()->getLocale() === 'en' ? 'ring-1 ring-white/60' : '' }}" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
-                                <rect width="30" height="20" fill="#0284C7"/>
-                                <circle cx="15" cy="10" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
-                                <ellipse cx="15" cy="10" rx="3.2" ry="6.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
-                                <line x1="8.5" y1="10" x2="21.5" y2="10" stroke="#FFFFFF" stroke-width="1.2"/>
-                                <path d="M9.5,6.8 Q15,8 20.5,6.8 M9.5,13.2 Q15,12 20.5,13.2" fill="none" stroke="#FFFFFF" stroke-width="1"/>
-                            </svg>
-                            <span>EN</span>
-                        </a>
-                    </div>
+                    <details class="relative">
+                        <summary class="list-none flex items-center justify-center w-9 h-9 cursor-pointer" aria-label="{{ app()->getLocale() === 'en' ? 'Choose language' : 'Chọn ngôn ngữ' }}"><img src="https://cdn-icons-png.flaticon.com/512/5975/5975456.png" class="w-6 h-6 object-contain" alt=""></summary>
+                        <div class="absolute right-0 top-full mt-2 w-40 rounded-xl bg-white border border-sage-200 shadow-lg py-1 z-50">
+                            <a href="{{ route('lang.switch', 'vi') }}" lang="vi" class="flex items-center gap-2 px-3 py-2 text-sm text-stone-700 hover:bg-sage-50" {{ app()->getLocale() === 'vi' ? 'aria-current=page' : '' }}><img src="https://cdn-icons-png.flaticon.com/512/5975/5975456.png" class="w-5 h-5 object-contain" alt=""><span>Tiếng Việt</span></a>
+                            <a href="{{ route('lang.switch', 'en') }}" lang="en" class="flex items-center gap-2 px-3 py-2 text-sm text-stone-700 hover:bg-sage-50" {{ app()->getLocale() === 'en' ? 'aria-current=page' : '' }}><img src="https://cdn-icons-png.flaticon.com/512/206/206626.png" class="w-5 h-5 object-contain" alt=""><span>Tiếng Anh</span></a>
+                        </div>
+                    </details>
 
                     <!-- Nút Hồ sơ tài khoản khách hàng -->
                     @if(auth()->check() && !auth()->user()->is_admin)
                         <a href="{{ route('customer.account') }}"
-                           class="inline-flex items-center gap-1.5 text-xs font-bold {{ request()->routeIs('customer.*') ? 'bg-sage-600' : 'bg-sage-500 hover:bg-sage-600' }} text-white px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition shadow-xs"
+                           class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-sage-600 transition"
                            title="Tài khoản của {{ auth()->user()->name }}">
-                            <span class="text-sm">👤</span>
+                            <img src="https://cdn-icons-png.flaticon.com/512/2609/2609282.png" class="w-6 h-6 object-contain" alt="">
                             <span class="hidden sm:inline max-w-[110px] md:max-w-[160px] truncate">{{ auth()->user()->name }}</span>
                         </a>
                     @else
                         <button type="button" onclick="openAuthModal('login')"
-                                class="inline-flex items-center gap-1.5 text-xs font-bold bg-sage-100 hover:bg-sage-200 text-sage-800 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition border border-sage-200 cursor-pointer"
-                                title="{{ __('Đăng Nhập / Đăng Ký') }}">
-                            <span class="text-sm">👤</span>
-                            <span class="hidden sm:inline">{{ __('Đăng Nhập / Đăng Ký') }}</span>
+                                class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-sage-600 transition cursor-pointer"
+                                title="{{ __('Đăng Nhập') }}">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2609/2609282.png" class="w-6 h-6 object-contain" alt="">
+                            <span class="hidden sm:inline">{{ __('Đăng Nhập') }}</span>
                         </button>
                     @endif
 
                     <!-- Nút mở Ngăn kéo Giỏ hàng (Slide-over Cart Drawer) -->
-                    <button type="button" onclick="document.getElementById('cart-drawer').classList.remove('hidden')" class="relative flex items-center gap-1.5 sm:gap-2 bg-sage-50 hover:bg-sage-100 text-sage-700 px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-full font-medium text-xs sm:text-sm transition shadow-sm border border-sage-200/60 cursor-pointer">
-                        <span>🛍️</span>
-                        <span class="hidden sm:inline">{{ __('Giỏ Hàng') }}</span>
-                        <span class="bg-sage-500 text-white text-[11px] sm:text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                    <button type="button" onclick="document.getElementById('cart-drawer').classList.remove('hidden')" aria-label="{{ app()->getLocale() === 'en' ? 'Shopping cart' : 'Giỏ hàng' }}" class="relative flex items-center gap-1 text-stone-700 cursor-pointer">
+                        <img src="https://cdn-icons-png.flaticon.com/512/13646/13646655.png" class="w-6 h-6 object-contain" alt="">
+                        <span class="text-xs font-bold">
                             {{ $cartCount }}
                         </span>
                     </button>
 
-                    <!-- Nút mở Menu Mobile & Tablet (< 1024px) -->
-                    <button type="button"
-                            id="mobile-menu-toggle"
-                            onclick="document.getElementById('mobile-nav-drawer').classList.toggle('hidden')"
-                            aria-label="Mở menu điều hướng"
-                            class="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-sage-50 text-stone-700 border border-sage-200 shadow-2xs transition cursor-pointer">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
+                    <details class="relative">
+                        <summary aria-label="{{ __('Thêm danh mục') }}" class="list-none inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 text-stone-700 cursor-pointer">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+                        </summary>
+                        <nav aria-label="{{ __('Thêm danh mục') }}" class="absolute right-0 top-full mt-2 w-48 rounded-xl bg-white border border-sage-200 shadow-lg py-1 z-50 text-sm text-stone-700">
+                            <a class="flex items-center gap-2 px-4 py-2 hover:bg-sage-50" href="{{ route('products.index', ['danh-muc' => 'cham-soc-da']) }}"><img src="https://cdn-icons-png.flaticon.com/512/10688/10688534.png" class="w-5 h-5 object-contain" alt="">{{ __('Chăm Sóc Da') }}</a>
+                            <a class="flex items-center gap-2 px-4 py-2 hover:bg-sage-50" href="{{ route('blog.index') }}"><img src="https://cdn-icons-png.flaticon.com/512/1187/1187595.png" class="w-5 h-5 object-contain" alt="">{{ __('Blog Làm Đẹp') }}</a>
+                            <a class="flex items-center gap-2 px-4 py-2 hover:bg-sage-50" href="{{ route('orders.track') }}"><img src="https://cdn-icons-png.flaticon.com/512/3624/3624080.png" class="w-5 h-5 object-contain" alt="">{{ __('Tra Cứu Đơn Hàng') }}</a>
+                            <a class="flex items-center gap-2 px-4 py-2 hover:bg-sage-50" href="{{ route('offers.index') }}"><img src="https://cdn-icons-png.flaticon.com/512/7526/7526142.png" class="w-5 h-5 object-contain" alt="">{{ __('Ưu Đãi') }}</a>
+                        </nav>
+                    </details>
                 </div>
             </div>
 
@@ -222,56 +200,13 @@
                 <a href="{{ route('products.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('products.*') && !request('danh-muc') && !request('category') ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
                     {{ __('Sản Phẩm') }}
                 </a>
-                <a href="{{ route('products.index', ['danh-muc' => 'cham-soc-da']) }}" class="px-3 py-1.5 rounded-full transition {{ request('danh-muc', request('category')) === 'cham-soc-da' ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
-                    {{ __('Chăm Sóc Da') }}
-                </a>
-                <a href="{{ route('blog.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('blog.*') ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
-                    {{ __('Blog Làm Đẹp') }}
-                </a>
                 <a href="{{ route('about') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('about') ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
-                    {{ __('Về Chúng Tôi') }}
+                    {{ __('Về SHINE') }}
                 </a>
-                <a href="{{ route('orders.track') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('orders.track') ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
-                    {{ __('Tra Cứu Đơn Hàng') }}
+                <a href="{{ route('offers.index') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('offers.*') ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
+                    {{ __('Ưu Đãi') }}
                 </a>
             </nav>
-
-            <!-- Menu Mở Rộng Cho Mobile & Tablet (#mobile-nav-drawer) -->
-            <div id="mobile-nav-drawer" class="hidden lg:hidden py-3 border-t border-sage-200/80 space-y-2">
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-semibold">
-                    <a href="{{ route('home') }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
-                        <span>🏠</span> <span>{{ __('Trang Chủ') }}</span>
-                    </a>
-                    <a href="{{ route('products.index') }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
-                        <span>✨</span> <span>{{ __('Tất Cả Sản Phẩm') }}</span>
-                    </a>
-                    <a href="{{ route('products.index', ['danh-muc' => 'cham-soc-da']) }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
-                        <span>🌿</span> <span>{{ __('Chăm Sóc Da') }}</span>
-                    </a>
-                    <a href="{{ route('products.index', ['danh-muc' => 'trang-diem']) }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
-                        <span>💄</span> <span>Trang Điểm</span>
-                    </a>
-                    <a href="{{ route('blog.index') }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
-                        <span>📖</span> <span>{{ __('Blog Làm Đẹp') }}</span>
-                    </a>
-                    <a href="{{ route('about') }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
-                        <span>💎</span> <span>{{ __('Về Chúng Tôi') }}</span>
-                    </a>
-                    <a href="{{ route('orders.track') }}" class="p-2.5 rounded-xl bg-white border border-sage-100 text-stone-800 hover:bg-sage-50 flex items-center gap-2">
-                        <span>📦</span> <span>{{ __('Tra Cứu Đơn Hàng') }}</span>
-                    </a>
-                </div>
-                @if(auth()->check() && !auth()->user()->is_admin)
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-sage-100 text-xs">
-                        <a href="{{ route('customer.account') }}" class="font-bold text-sage-700 hover:underline">
-                            👤 Hồ sơ: {{ auth()->user()->name }} →
-                        </a>
-                        <a href="{{ route('customer.wishlist') }}" class="font-bold text-red-500 hover:underline">
-                            ❤️ Yêu thích ({{ count($wishlistProductIds ?? []) }})
-                        </a>
-                    </div>
-                @endif
-            </div>
         </div>
     </header>
 
