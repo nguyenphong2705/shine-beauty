@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Wishlist;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -26,6 +27,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
+
         try {
             $localFlagFile = sys_get_temp_dir().'/shine_boot_schema_checked_v1.flag';
             if (! is_file($localFlagFile)) {
