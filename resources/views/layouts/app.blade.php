@@ -146,7 +146,7 @@
                 <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0 ml-auto">
                     <!-- Bộ chuyển đổi ngôn ngữ VI / EN -->
                     <details class="relative">
-                        <summary class="list-none flex items-center justify-center w-9 h-9 cursor-pointer" aria-label="{{ app()->getLocale() === 'en' ? 'Choose language' : 'Chọn ngôn ngữ' }}"><img src="https://cdn-icons-png.flaticon.com/512/5975/5975456.png" class="w-6 h-6 object-contain" alt=""></summary>
+                        <summary class="list-none flex items-center justify-center w-9 h-9 cursor-pointer" aria-label="{{ app()->getLocale() === 'en' ? 'Choose language' : 'Chọn ngôn ngữ' }}"><img src="https://cdn-icons-png.flaticon.com/512/5975/5975456.png" class="w-6 h-6 flex-none object-contain" alt=""></summary>
                         <div class="absolute right-0 top-full mt-2 w-40 rounded-xl bg-white border border-sage-200 shadow-lg py-1 z-50">
                             <a href="{{ route('lang.switch', 'vi') }}" lang="vi" class="flex items-center gap-2 px-3 py-2 text-sm text-stone-700 hover:bg-sage-50" {{ app()->getLocale() === 'vi' ? 'aria-current=page' : '' }}><img src="https://cdn-icons-png.flaticon.com/512/5975/5975456.png" class="w-5 h-5 object-contain" alt=""><span>Tiếng Việt</span></a>
                             <a href="{{ route('lang.switch', 'en') }}" lang="en" class="flex items-center gap-2 px-3 py-2 text-sm text-stone-700 hover:bg-sage-50" {{ app()->getLocale() === 'en' ? 'aria-current=page' : '' }}><img src="https://cdn-icons-png.flaticon.com/512/206/206626.png" class="w-5 h-5 object-contain" alt=""><span>Tiếng Anh</span></a>
@@ -158,21 +158,21 @@
                         <a href="{{ route('customer.account') }}"
                            class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-sage-600 transition"
                            title="Tài khoản của {{ auth()->user()->name }}">
-                            <img src="https://cdn-icons-png.flaticon.com/512/2609/2609282.png" class="w-6 h-6 object-contain" alt="">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2609/2609282.png" class="w-6 h-6 flex-none object-contain" alt="">
                             <span class="hidden sm:inline max-w-[110px] md:max-w-[160px] truncate">{{ auth()->user()->name }}</span>
                         </a>
                     @else
                         <button type="button" onclick="openAuthModal('login')"
                                 class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-sage-600 transition cursor-pointer"
                                 title="{{ __('Đăng Nhập') }}">
-                            <img src="https://cdn-icons-png.flaticon.com/512/2609/2609282.png" class="w-6 h-6 object-contain" alt="">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2609/2609282.png" class="w-6 h-6 flex-none object-contain" alt="">
                             <span class="hidden sm:inline">{{ __('Đăng Nhập') }}</span>
                         </button>
                     @endif
 
                     <!-- Nút mở Ngăn kéo Giỏ hàng (Slide-over Cart Drawer) -->
                     <button type="button" onclick="document.getElementById('cart-drawer').classList.remove('hidden')" aria-label="{{ app()->getLocale() === 'en' ? 'Shopping cart' : 'Giỏ hàng' }}" class="relative flex items-center gap-1 text-stone-700 cursor-pointer">
-                        <img src="https://cdn-icons-png.flaticon.com/512/13646/13646655.png" class="w-6 h-6 object-contain" alt="">
+                        <img src="https://cdn-icons-png.flaticon.com/512/13646/13646655.png" class="w-6 h-6 flex-none object-contain" alt="">
                         <span class="text-xs font-bold">
                             {{ $cartCount }}
                         </span>
@@ -182,7 +182,7 @@
                         <summary aria-label="{{ __('Thêm danh mục') }}" class="list-none inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 text-stone-700 cursor-pointer">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
                         </summary>
-                        <nav aria-label="{{ __('Thêm danh mục') }}" class="absolute right-0 top-full mt-2 w-48 rounded-xl bg-white border border-sage-200 shadow-lg py-1 z-50 text-sm text-stone-700">
+                        <nav aria-label="{{ __('Thêm danh mục') }}" class="absolute right-0 top-full mt-2 w-48 rounded-xl bg-white border border-sage-200 shadow-lg py-1 z-50 text-sm font-bold text-stone-700">
                             <a class="flex items-center gap-2 px-4 py-2 hover:bg-sage-50" href="{{ route('products.index', ['danh-muc' => 'cham-soc-da']) }}"><img src="https://cdn-icons-png.flaticon.com/512/10688/10688534.png" class="w-5 h-5 object-contain" alt="">{{ __('Chăm Sóc Da') }}</a>
                             <a class="flex items-center gap-2 px-4 py-2 hover:bg-sage-50" href="{{ route('blog.index') }}"><img src="https://cdn-icons-png.flaticon.com/512/1187/1187595.png" class="w-5 h-5 object-contain" alt="">{{ __('Blog Làm Đẹp') }}</a>
                             <a class="flex items-center gap-2 px-4 py-2 hover:bg-sage-50" href="{{ route('orders.track') }}"><img src="https://cdn-icons-png.flaticon.com/512/3624/3624080.png" class="w-5 h-5 object-contain" alt="">{{ __('Tra Cứu Đơn Hàng') }}</a>
