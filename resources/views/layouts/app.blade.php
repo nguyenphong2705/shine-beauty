@@ -41,7 +41,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- =====================================================================
          2. DỮ LIỆU CÓ CẤU TRÚC JSON-LD (SCHEMA.ORG) CHUẨN GOOGLE RICH SNIPPETS
@@ -90,8 +90,25 @@
             overflow-x: hidden;
             max-width: 100vw;
         }
-        body, h1, h2, h3, h4, h5, h6, input, button, select, textarea {
-            font-family: 'Roboto', sans-serif;
+        body, input, button, select, textarea {
+            font-family: 'Inter', sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+        h1, h2, h3, h4, h5, h6, .font-serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+        .font-sans {
+            font-family: 'Inter', sans-serif;
+        }
+        :lang(vi) h1, :lang(vi) h2, :lang(vi) h3,
+        :lang(vi) h4, :lang(vi) h5, :lang(vi) h6 {
+            line-height: 1.3;
+        }
+        :lang(vi) p {
+            line-height: 1.55;
+        }
+        nav[aria-label="Điều hướng nhanh trên thiết bị di động"] > a {
+            flex-shrink: 0;
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -146,10 +163,10 @@
                 <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0 ml-auto">
                     <!-- Bộ chuyển đổi ngôn ngữ VI / EN -->
                     <details class="relative">
-                        <summary class="list-none flex items-center justify-center w-9 h-9 cursor-pointer" aria-label="{{ app()->getLocale() === 'en' ? 'Choose language' : 'Chọn ngôn ngữ' }}"><img src="https://cdn-icons-png.flaticon.com/512/5975/5975456.png" class="w-6 h-6 flex-none object-contain" alt=""></summary>
+                        <summary class="list-none flex items-center justify-center w-9 h-9 cursor-pointer" aria-label="{{ app()->getLocale() === 'en' ? 'Choose language' : 'Chọn ngôn ngữ' }}"><img src="{{ app()->getLocale() === 'en' ? 'https://cdn-icons-png.flaticon.com/512/197/197484.png' : 'https://cdn-icons-png.flaticon.com/512/197/197473.png' }}" class="w-6 h-6 flex-none object-contain" alt=""></summary>
                         <div class="absolute right-0 top-full mt-2 w-40 rounded-xl bg-white border border-sage-200 shadow-lg py-1 z-50">
-                            <a href="{{ route('lang.switch', 'vi') }}" lang="vi" class="flex items-center gap-2 px-3 py-2 text-sm text-stone-700 hover:bg-sage-50" {{ app()->getLocale() === 'vi' ? 'aria-current=page' : '' }}><img src="https://cdn-icons-png.flaticon.com/512/5975/5975456.png" class="w-5 h-5 object-contain" alt=""><span>Tiếng Việt</span></a>
-                            <a href="{{ route('lang.switch', 'en') }}" lang="en" class="flex items-center gap-2 px-3 py-2 text-sm text-stone-700 hover:bg-sage-50" {{ app()->getLocale() === 'en' ? 'aria-current=page' : '' }}><img src="https://cdn-icons-png.flaticon.com/512/206/206626.png" class="w-5 h-5 object-contain" alt=""><span>Tiếng Anh</span></a>
+                            <a href="{{ route('lang.switch', 'vi') }}" lang="vi" class="flex items-center gap-2 px-3 py-2 text-sm text-stone-700 hover:bg-sage-50" {{ app()->getLocale() === 'vi' ? 'aria-current=page' : '' }}><img src="https://cdn-icons-png.flaticon.com/512/197/197473.png" class="w-5 h-5 object-contain" alt=""><span>Tiếng Việt</span></a>
+                            <a href="{{ route('lang.switch', 'en') }}" lang="en" class="flex items-center gap-2 px-3 py-2 text-sm text-stone-700 hover:bg-sage-50" {{ app()->getLocale() === 'en' ? 'aria-current=page' : '' }}><img src="https://cdn-icons-png.flaticon.com/512/197/197484.png" class="w-5 h-5 object-contain" alt=""><span>Tiếng Anh</span></a>
                         </div>
                     </details>
 
@@ -182,7 +199,7 @@
                         <summary aria-label="{{ __('Thêm danh mục') }}" class="list-none inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 text-stone-700 cursor-pointer">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
                         </summary>
-                        <nav aria-label="{{ __('Thêm danh mục') }}" class="absolute right-0 top-full mt-2 w-48 rounded-xl bg-white border border-sage-200 shadow-lg py-1 z-50 text-sm font-bold text-stone-700">
+                        <nav aria-label="{{ __('Thêm danh mục') }}" class="absolute right-0 top-full mt-2 w-max min-w-[12rem] max-w-[90vw] rounded-xl bg-white border border-sage-200 shadow-lg py-1 z-50 text-sm font-bold text-stone-700">
                             <a class="flex items-center gap-2 px-4 py-2 hover:bg-sage-50" href="{{ route('products.index', ['danh-muc' => 'cham-soc-da']) }}"><img src="https://cdn-icons-png.flaticon.com/512/10688/10688534.png" class="w-5 h-5 object-contain" alt="">{{ __('Chăm Sóc Da') }}</a>
                             <a class="flex items-center gap-2 px-4 py-2 hover:bg-sage-50" href="{{ route('blog.index') }}"><img src="https://cdn-icons-png.flaticon.com/512/1187/1187595.png" class="w-5 h-5 object-contain" alt="">{{ __('Blog Làm Đẹp') }}</a>
                             <a class="flex items-center gap-2 px-4 py-2 hover:bg-sage-50" href="{{ route('orders.track') }}"><img src="https://cdn-icons-png.flaticon.com/512/3624/3624080.png" class="w-5 h-5 object-contain" alt="">{{ __('Tra Cứu Đơn Hàng') }}</a>
