@@ -184,7 +184,7 @@
             <div class="flex items-center h-16 sm:h-20 gap-0">
                 <!-- Logo Thương Hiệu -->
                 <a href="{{ route('home') }}" class="site-header-logo flex items-center gap-2 sm:gap-3 group min-w-0 flex-shrink-0" aria-label="SHINE Beauty - Trang chủ">
-                    <img src="{{ asset('logo.png') }}?v=4" alt="SHINE Beauty Logo" width="64" height="64" class="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 object-contain drop-shadow-xs group-hover:scale-105 transition flex-shrink-0">
+                    <img src="{{ asset('logo-header-new.png') }}" alt="SHINE Beauty Logo" width="64" height="64" class="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 object-cover rounded-full drop-shadow-xs group-hover:scale-105 transition flex-shrink-0">
                     <div class="min-w-0">
                         <span class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-stone-800 block leading-none">SHINE</span>
                         <span class="font-serif text-base sm:text-xl text-sage-500 italic block leading-none ml-3">Beauty</span>
@@ -831,7 +831,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
             <div class="space-y-3">
                 <div class="flex items-center gap-3">
-                    <img src="{{ asset('logo-footer.png') }}?v=5" alt="SHINE Beauty Logo" class="w-14 h-14 object-contain drop-shadow-sm">
+                    <img src="{{ asset('logo-footer-new.png') }}" alt="SHINE Beauty Logo" class="w-14 h-14 object-cover rounded-full drop-shadow-sm">
                     <span class="font-serif text-2xl font-bold text-white">
                         SHINE <span class="text-sage-400 italic font-normal">Beauty</span>
                     </span>
