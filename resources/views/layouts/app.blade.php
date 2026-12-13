@@ -41,7 +41,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
     <!-- =====================================================================
          2. DỮ LIỆU CÓ CẤU TRÚC JSON-LD (SCHEMA.ORG) CHUẨN GOOGLE RICH SNIPPETS
@@ -91,14 +91,14 @@
             max-width: 100vw;
         }
         body, input, button, select, textarea {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Be Vietnam Pro', sans-serif;
             font-variant-numeric: tabular-nums;
         }
         h1, h2, h3, h4, h5, h6, .font-serif {
-            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-family: 'Playfair Display', Georgia, serif;
         }
         .font-sans {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Be Vietnam Pro', sans-serif;
         }
         :lang(vi) h1, :lang(vi) h2, :lang(vi) h3,
         :lang(vi) h4, :lang(vi) h5, :lang(vi) h6 {
@@ -109,6 +109,46 @@
         }
         nav[aria-label="Điều hướng nhanh trên thiết bị di động"] > a {
             flex-shrink: 0;
+        }
+        .header-search { position: relative; min-width: 0; }
+        .header-search input { width: 100%; min-width: 0; border: 1px solid #cbded1; border-radius: 0; padding: .5rem 2.5rem .5rem .75rem; font-size: .875rem; background: white; }
+        .header-search-submit { position: absolute; top: 0; right: 0; height: 100%; width: 2.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .header-search-submit img { width: 18px; height: 18px; object-fit: contain; }
+        .header-search-results { position: absolute; top: calc(100% + .5rem); right: 0; width: min(22rem, 90vw); max-height: 24rem; overflow-y: auto; background: white; border: 1px solid #cbded1; border-radius: 0; box-shadow: 0 10px 20px #0002; z-index: 50; }
+        .header-search-results a, .header-search-results p { display: block; padding: .65rem .85rem; font-size: .875rem; }
+        .header-search-results a:hover, .header-search-results a:focus { background: #f0f7f2; }
+        .header-search-results small { display: block; color: #4a947a; }
+        .header-search-results a.search-result-product { display: flex; align-items: center; gap: .85rem; }
+        .search-result-product img { width: 56px; height: 56px; flex: 0 0 56px; object-fit: contain; background: #f7faf8; border: 1px solid #edf2ee; }
+        .search-result-product span { min-width: 0; }
+        .header-search-trigger { display: flex; align-items: center; min-width: 0; overflow: hidden; border: 1px solid #d9d9d9; border-radius: 9999px; background: white; box-shadow: 0 1px 3px #0002; }
+        .header-search-trigger input { width: clamp(5rem, 12vw, 10rem); min-width: 0; padding: .55rem .15rem .55rem 1rem; border: 0; outline: 0; background: transparent; font-size: .875rem; cursor: pointer; }
+        .header-search-trigger input::placeholder { color: #aaa; opacity: 1; }
+        .header-search-trigger:focus-within { outline: 2px solid #89b49d; outline-offset: 2px; }
+        .header-search-trigger button { flex: none; margin-right: .25rem; }
+        .site-header { background: #173d32; border-bottom: 0; box-shadow: 0 2px 10px #173d3220; }
+        .site-header-inner { max-width: 1440px; }
+        .site-header-logo span { color: white; }
+        .site-header-nav a { position: relative; color: #f5faf7; padding: .75rem 0; }
+        .site-header-nav a:hover { color: #d4e9db; }
+        .site-header-nav a[aria-current="page"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: .25rem; height: 2px; background: #d4e9db; }
+        .site-header-actions > a, .site-header-actions > button, .site-header-actions > details > summary { color: white; }
+        .site-header-actions > a > img, .site-header-actions > button > img { filter: brightness(0) invert(1); }
+        .site-header .header-search-trigger input { width: clamp(5rem, 16vw, 15rem); }
+        @media (max-width: 1023px) { .site-header-mobile-nav { border-color: #ffffff35; } }
+        @media (max-width: 400px) { .site-header .header-search-trigger input { width: 4rem; font-size: .75rem; padding-left: .4rem; } }
+        .search-overlay[hidden] { display: none; }
+        .search-overlay { position: fixed; inset: 0; z-index: 100; background: #0007; }
+        .search-overlay-panel { position: relative; width: 100%; height: min(70vh, 760px); overflow-y: auto; background: white; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 5vw, 5rem) 5rem; }
+        .search-overlay-inner { max-width: 1200px; margin: 0 auto; }
+        .search-overlay .header-search input { padding: 1rem 1rem 1rem 3rem; font-size: 1rem; }
+        .search-overlay .header-search-submit { left: 0; right: auto; height: 3.5rem; }
+        .search-overlay .header-search-results { position: static; width: 100%; max-height: none; margin-top: .5rem; box-shadow: none; }
+        .search-suggestions { border-top: 1px solid #ddd; margin-top: 2rem; padding-top: 1.5rem; }
+        .search-suggestions a { display: inline-block; border: 1px solid #ddd; padding: .65rem 1rem; margin: .75rem .5rem 0 0; }
+        .search-close { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #171717; color: white; font-size: 1.75rem; line-height: 1; }
+        :is(.rounded, .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl) {
+            border-radius: 0 !important;
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -139,11 +179,11 @@
          - Gồm: Logo thương hiệu, Menu chính, Chuyển đổi ngôn ngữ (VI/EN),
            Nút Hồ sơ hiển thị Tên khách hàng và Nút mở Giỏ hàng nhanh.
          ===================================================================== -->
-    <header role="banner" class="sticky top-0 z-40 bg-[#F5FAF7]/95 backdrop-blur-md border-b border-sage-100">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex items-center h-16 sm:h-20 gap-2">
+    <header role="banner" class="site-header sticky top-0 z-40">
+        <div class="site-header-inner mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center h-16 sm:h-20 gap-0">
                 <!-- Logo Thương Hiệu -->
-                <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 group min-w-0 flex-shrink-0" aria-label="SHINE Beauty - Trang chủ">
+                <a href="{{ route('home') }}" class="site-header-logo flex items-center gap-2 sm:gap-3 group min-w-0 flex-shrink-0" aria-label="SHINE Beauty - Trang chủ">
                     <img src="{{ asset('logo.png') }}?v=4" alt="SHINE Beauty Logo" width="64" height="64" class="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 object-contain drop-shadow-xs group-hover:scale-105 transition flex-shrink-0">
                     <div class="min-w-0">
                         <span class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-stone-800 block leading-none">SHINE</span>
@@ -152,15 +192,22 @@
                 </a>
 
                 <!-- Menu Điều Hướng Chính (Desktop Navigation: >= 1024px) -->
-                <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium flex-shrink-0 lg:ml-6 xl:ml-8">
-                    <a href="{{ route('home') }}" class="whitespace-nowrap {{ request()->routeIs('home') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Trang Chủ') }}</a>
-                    <a href="{{ route('products.index') }}" class="whitespace-nowrap {{ request()->routeIs('products.*') && !request('danh-muc') && !request('category') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Sản Phẩm') }}</a>
-                    <a href="{{ route('about') }}" class="whitespace-nowrap {{ request()->routeIs('about') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Về SHINE') }}</a>
-                    <a href="{{ route('offers.index') }}" class="whitespace-nowrap {{ request()->routeIs('offers.*') ? 'text-sage-600 font-semibold' : 'text-stone-700 hover:text-sage-500' }}">{{ __('Ưu Đãi') }}</a>
+                <nav aria-label="Điều hướng chính" class="site-header-nav hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium flex-shrink-0 lg:ml-6 xl:ml-8">
+                    <a href="{{ route('home') }}" class="whitespace-nowrap" {{ request()->routeIs('home') ? 'aria-current=page' : '' }}>{{ __('Trang Chủ') }}</a>
+                    <a href="{{ route('products.index') }}" class="whitespace-nowrap" {{ request()->routeIs('products.*') ? 'aria-current=page' : '' }}>{{ __('Sản Phẩm') }}</a>
+                    <a href="{{ route('about') }}" class="whitespace-nowrap" {{ request()->routeIs('about') ? 'aria-current=page' : '' }}>{{ __('Về SHINE') }}</a>
+                    <a href="{{ route('offers.index') }}" class="whitespace-nowrap" {{ request()->routeIs('offers.*') ? 'aria-current=page' : '' }}>{{ __('Ưu Đãi') }}</a>
                 </nav>
 
+                <div class="header-search-trigger ml-auto">
+                    <input type="text" readonly data-open-search aria-label="{{ app()->getLocale() === 'en' ? 'Open product search' : 'Mở tìm kiếm sản phẩm' }}" placeholder="{{ app()->getLocale() === 'en' ? 'Search' : 'Tìm kiếm' }}">
+                    <button type="button" data-open-search aria-label="{{ app()->getLocale() === 'en' ? 'Open search' : 'Mở tìm kiếm' }}" class="flex items-center justify-center w-9 h-9">
+                        <img src="https://cdn-icons-png.flaticon.com/512/711/711319.png" alt="" width="22" height="22">
+                    </button>
+                </div>
+
                 <!-- Cụm Chức Năng Phải: Ngôn Ngữ (VI/EN) + Hồ Sơ Khách Hàng + Giỏ Hàng + Nút Menu Mobile/Tablet -->
-                <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0 ml-auto">
+                <div class="site-header-actions flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
                     <!-- Bộ chuyển đổi ngôn ngữ VI / EN -->
                     <details class="relative">
                         <summary class="list-none flex items-center justify-center w-9 h-9 cursor-pointer" aria-label="{{ app()->getLocale() === 'en' ? 'Choose language' : 'Chọn ngôn ngữ' }}"><img src="{{ app()->getLocale() === 'en' ? 'https://cdn-icons-png.flaticon.com/512/197/197484.png' : 'https://cdn-icons-png.flaticon.com/512/197/197473.png' }}" class="w-6 h-6 flex-none object-contain" alt=""></summary>
@@ -210,7 +257,7 @@
             </div>
 
             <!-- Thanh Điều Hướng Nhanh Trên Mobile & Tablet (< 1024px) - Cuộn ngang mượt mà -->
-            <nav aria-label="Điều hướng nhanh trên thiết bị di động" class="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar py-2 border-t border-sage-100/80 text-xs font-semibold whitespace-nowrap">
+            <nav aria-label="Điều hướng nhanh trên thiết bị di động" class="site-header-mobile-nav lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar py-2 border-t text-xs font-semibold whitespace-nowrap">
                 <a href="{{ route('home') }}" class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('home') ? 'bg-sage-500 text-white shadow-2xs' : 'bg-white text-stone-700 border border-sage-100 hover:bg-sage-50' }}">
                     {{ __('Trang Chủ') }}
                 </a>
@@ -226,6 +273,22 @@
             </nav>
         </div>
     </header>
+
+    <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="{{ app()->getLocale() === 'en' ? 'Search products' : 'Tìm kiếm sản phẩm' }}" hidden>
+      <div class="search-overlay-panel">
+        <button type="button" class="search-close" data-close-search aria-label="{{ app()->getLocale() === 'en' ? 'Close search' : 'Đóng tìm kiếm' }}">&times;</button>
+        <div class="search-overlay-inner">
+            @include('partials.header-search')
+            <div class="search-suggestions">
+                <strong>{{ app()->getLocale() === 'en' ? 'Suggestions for you' : 'Gợi ý cho bạn' }}</strong><br>
+                <a href="{{ route('products.index', ['sap-xep' => 'moi-nhat']) }}">{{ app()->getLocale() === 'en' ? 'New arrivals' : 'Hàng mới' }}</a>
+                <a href="{{ route('products.index', ['danh-muc' => 'cham-soc-da']) }}">{{ app()->getLocale() === 'en' ? 'Skincare' : 'Chăm sóc da' }}</a>
+                <a href="{{ route('products.index', ['tim-kiem' => 'serum']) }}">Serum</a>
+                <a href="{{ route('offers.index') }}">{{ app()->getLocale() === 'en' ? 'Offers' : 'Ưu đãi' }}</a>
+            </div>
+        </div>
+      </div>
+    </div>
 
     <!-- =====================================================================
          5. THÔNG BÁO HỆ THỐNG (FLASH NOTIFICATIONS)
@@ -906,6 +969,88 @@
         }
     </script>
 
+    <script>
+        const searchOverlay = document.getElementById('search-overlay');
+        let searchTrigger = null;
+        const closeSearch = () => {
+            searchOverlay.hidden = true;
+            document.body.style.overflow = '';
+            if (searchTrigger) searchTrigger.focus();
+        };
+        document.querySelectorAll('[data-open-search]').forEach((button) => button.addEventListener('click', () => {
+            searchTrigger = button;
+            searchOverlay.hidden = false;
+            document.body.style.overflow = 'hidden';
+            searchOverlay.querySelector('input').focus();
+        }));
+        searchOverlay.querySelector('[data-close-search]').addEventListener('click', closeSearch);
+        searchOverlay.addEventListener('click', (event) => { if (event.target === searchOverlay) closeSearch(); });
+        document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !searchOverlay.hidden) closeSearch(); });
+        document.querySelectorAll('[data-header-search]').forEach((form) => {
+            const input = form.querySelector('input');
+            const results = form.querySelector('[data-search-results]');
+            const isEnglish = document.documentElement.lang === 'en';
+            let timer, controller, sequence = 0;
+            const close = () => { results.hidden = true; input.setAttribute('aria-expanded', 'false'); };
+            const showMessage = (message) => {
+                results.replaceChildren();
+                const item = document.createElement('p');
+                item.textContent = message;
+                results.append(item);
+                results.hidden = false;
+                input.setAttribute('aria-expanded', 'true');
+            };
+            input.addEventListener('input', () => {
+                clearTimeout(timer);
+                if (controller) controller.abort();
+                const current = ++sequence;
+                const query = input.value.trim();
+                if (query.length < 2) { close(); return; }
+                timer = setTimeout(async () => {
+                    controller = new AbortController();
+                    showMessage(isEnglish ? 'Searching…' : 'Đang tìm kiếm…');
+                    try {
+                        const url = new URL(form.action);
+                        url.searchParams.set('tim-kiem', query);
+                        const response = await fetch(url, { headers: { Accept: 'application/json' }, signal: controller.signal });
+                        if (!response.ok) throw new Error('Search failed');
+                        const data = await response.json();
+                        if (current !== sequence) return;
+                        results.replaceChildren();
+                        if (!data.data.length) { showMessage(isEnglish ? 'No products found.' : 'Không tìm thấy sản phẩm.'); return; }
+                        data.data.slice(0, 6).forEach((product) => {
+                            const link = document.createElement('a');
+                            link.href = product.url;
+                            link.className = 'search-result-product';
+                            const image = document.createElement('img');
+                            image.src = product.image || @json(\App\Models\Product::FALLBACK_IMAGE);
+                            image.alt = '';
+                            image.loading = 'lazy';
+                            image.addEventListener('error', () => { image.src = @json(\App\Models\Product::FALLBACK_IMAGE); }, { once: true });
+                            const details = document.createElement('span');
+                            const name = document.createElement('span');
+                            name.textContent = product.name;
+                            const price = document.createElement('small');
+                            price.textContent = new Intl.NumberFormat('vi-VN').format(product.sale_price ?? product.price) + ' ₫';
+                            details.append(name, price);
+                            link.append(image, details);
+                            results.append(link);
+                        });
+                        const all = document.createElement('a');
+                        all.href = url.toString();
+                        all.textContent = isEnglish ? 'View all results →' : 'Xem tất cả kết quả →';
+                        results.append(all);
+                        results.hidden = false;
+                        input.setAttribute('aria-expanded', 'true');
+                    } catch (error) {
+                        if (error.name !== 'AbortError' && current === sequence) showMessage(isEnglish ? 'Search unavailable. Press Enter to search.' : 'Không tải được gợi ý. Nhấn Enter để tìm kiếm.');
+                    }
+                }, 300);
+            });
+            input.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+            document.addEventListener('click', (event) => { if (!form.contains(event.target)) close(); });
+        });
+    </script>
     @include('partials.chat-widget')
     @include('partials.confirm-modal')
     @include('partials.i18n-en')
