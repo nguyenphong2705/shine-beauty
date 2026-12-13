@@ -243,7 +243,7 @@ class CheckoutService
      */
     public function placeOrder(array $validatedData, array $cart, ?array $appliedCouponSession, ?int $userId): Order
     {
-        $shippingMode = (string) ($validatedData['shipping_mode'] ?? 'ZONE_BASED');
+        $shippingMode = 'FLAT_RATE';
         $province = (string) ($validatedData['province'] ?? 'TP. Hồ Chí Minh');
         $district = (string) ($validatedData['district'] ?? 'Quận 1');
 
@@ -267,6 +267,10 @@ class CheckoutService
                 $quantity = max(1, (int) $item['quantity']);
                 /** @var Product|null $product */
                 $product = $products->get($productId);
+
+                if ($product && !$product->is_active) {
+                    throw new RuntimeException("Sản phẩm \"{$product->name}\" hiện không còn được bán. Vui lòng cập nhật giỏ hàng.");
+                }
 
                 if (!$product || $product->stock < $quantity) {
                     $productName = $product->name ?? ($item['name'] ?? "ID #{$productId}");

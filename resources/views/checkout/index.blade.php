@@ -509,7 +509,7 @@
 
                         <!-- CHỌN PHƯƠNG THỨC TÍNH PHÍ VẬN CHUYỂN (FLAT RATE vs ZONE-BASED CHO ĐƠN DƯỚI 900.000₫) -->
                         @php
-                            $selectedShippingMode = old('shipping_mode', $shippingMode ?? 'ZONE_BASED');
+                            $selectedShippingMode = 'FLAT_RATE';
                         @endphp
                         <div class="pt-3 border-t border-sage-200/80 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -523,8 +523,8 @@
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                                 <!-- Option 1: Tính theo khu vực (Zone-based) -->
-                                <label data-ship-mode-card="ZONE_BASED" class="p-3.5 rounded-2xl border-2 transition cursor-pointer flex items-start gap-2.5 {{ $selectedShippingMode === 'ZONE_BASED' ? 'border-sage-500 bg-white shadow-xs' : 'border-sage-200 bg-white/60 hover:bg-white' }}">
-                                    <input type="radio" name="shipping_mode" value="ZONE_BASED" {{ $selectedShippingMode === 'ZONE_BASED' ? 'checked' : '' }} onchange="recalculateShippingAndTotal()" class="mt-0.5 accent-sage-600">
+                                <label data-ship-mode-card="ZONE_BASED" hidden>
+                                    <input type="radio" name="shipping_mode" value="ZONE_BASED" disabled>
                                     <div class="space-y-1 flex-1">
                                         <p class="font-bold text-stone-800">1. Tính theo khu vực (Zone-based)</p>
                                         <ul class="text-[11px] text-stone-600 space-y-0.5 leading-snug">
@@ -1293,7 +1293,7 @@
 
         window.recalculateShippingAndTotal = function () {
             const selectedModeEl = document.querySelector('input[name="shipping_mode"]:checked');
-            const mode = selectedModeEl ? selectedModeEl.value : 'ZONE_BASED';
+            const mode = selectedModeEl ? selectedModeEl.value : 'FLAT_RATE';
 
             // Highlight card của phương thức tính phí đang chọn
             document.querySelectorAll('[data-shipping-mode-card]').forEach(card => {

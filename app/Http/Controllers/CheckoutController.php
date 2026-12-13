@@ -79,7 +79,7 @@ class CheckoutController extends Controller
         $summary = $this->checkoutService->calculateCartSummary(
             $cart,
             $appliedCouponSession,
-            'ZONE_BASED',
+            'FLAT_RATE',
             $initialProvince,
             $initialDistrict
         );

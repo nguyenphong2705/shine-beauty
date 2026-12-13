@@ -46,7 +46,7 @@ class StoreOrderRequest extends FormRequest
             'ward' => ['nullable', 'string', 'max:150'],
             'street_address' => ['nullable', 'string', 'max:300'],
             'full_address' => ['required', 'string', 'max:500'],
-            'shipping_mode' => ['nullable', 'string', Rule::in(['FLAT_RATE', 'ZONE_BASED'])],
+            'shipping_mode' => ['nullable', 'string', Rule::in(['FLAT_RATE'])],
             'note' => ['nullable', 'string', 'max:1000'],
             'payment_method' => ['required', 'string', Rule::in(['COD', 'BANK_TRANSFER'])],
         ];

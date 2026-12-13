@@ -58,7 +58,7 @@ class CartController extends Controller
         $mergedCart = [];
         foreach ($savedItems as $ci) {
             $product = $ci->product;
-            if (!$product) {
+            if (!$product || !$product->is_active) {
                 continue;
             }
             $mergedCart[(string) $product->id] = [
@@ -101,7 +101,7 @@ class CartController extends Controller
             'quantity' => 'nullable|integer|min:1|max:50',
         ]);
 
-        $product = Product::with('brand')->findOrFail($request->input('product_id'));
+        $product = Product::visible()->with('brand')->findOrFail($request->input('product_id'));
         $quantity = (int) $request->input('quantity', 1);
 
         $cart = session()->get('cart', []);
