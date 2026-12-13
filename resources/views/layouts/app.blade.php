@@ -129,6 +129,10 @@
         .site-header { background: #173d32; border-bottom: 0; box-shadow: 0 2px 10px #173d3220; }
         .site-header-inner { max-width: 1440px; }
         .site-header-logo span { color: white; }
+        .brand-wordmark { display: inline-flex; flex-direction: column; align-items: center; color: #fff; line-height: 1; }
+        .brand-wordmark .brand-name { font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; font-weight: 700; letter-spacing: -.04em; }
+        .brand-wordmark .brand-beauty { font-family: 'Be Vietnam Pro', sans-serif; font-size: .55rem; font-weight: 400; letter-spacing: .34em; padding-left: .34em; margin-top: .2rem; }
+        @media (max-width: 639px) { .brand-wordmark .brand-name { font-size: 1.2rem; } .brand-wordmark .brand-beauty { font-size: .42rem; } }
         .site-header-nav a { position: relative; color: #f5faf7; padding: .75rem 0; }
         .site-header-nav a:hover { color: #d4e9db; }
         .site-header-nav a[aria-current="page"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: .25rem; height: 2px; background: #d4e9db; }
@@ -184,10 +188,10 @@
             <div class="flex items-center h-16 sm:h-20 gap-0">
                 <!-- Logo Thương Hiệu -->
                 <a href="{{ route('home') }}" class="site-header-logo flex items-center gap-2 sm:gap-3 group min-w-0 flex-shrink-0" aria-label="SHINE Beauty - Trang chủ">
-                    <img src="{{ asset('logo-header-new.png') }}" alt="SHINE Beauty Logo" width="64" height="64" class="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 object-cover rounded-full drop-shadow-xs group-hover:scale-105 transition flex-shrink-0">
-                    <div class="min-w-0">
-                        <span class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-stone-800 block leading-none">SHINE</span>
-                        <span class="font-serif text-base sm:text-xl text-sage-500 italic block leading-none ml-3">Beauty</span>
+                    <img src="{{ asset('shine-brand-logo.png') }}" alt="SHINE Beauty Logo" width="64" height="64" class="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 object-cover rounded-full drop-shadow-xs group-hover:scale-105 transition flex-shrink-0">
+                    <div class="brand-wordmark">
+                        <span class="brand-name">SHINE</span>
+                        <span class="brand-beauty">BEAUTY</span>
                     </div>
                 </a>
 
@@ -831,9 +835,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
             <div class="space-y-3">
                 <div class="flex items-center gap-3">
-                    <img src="{{ asset('logo-footer-new.png') }}" alt="SHINE Beauty Logo" class="w-14 h-14 object-cover rounded-full drop-shadow-sm">
-                    <span class="font-serif text-2xl font-bold text-white">
-                        SHINE <span class="text-sage-400 italic font-normal">Beauty</span>
+                    <img src="{{ asset('shine-brand-logo.png') }}" alt="SHINE Beauty Logo" class="w-14 h-14 object-cover rounded-full drop-shadow-sm">
+                    <span class="brand-wordmark">
+                        <span class="brand-name">SHINE</span><span class="brand-beauty">BEAUTY</span>
                     </span>
                 </div>
                 <p class="text-xs text-stone-400 leading-relaxed">
