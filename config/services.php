@@ -36,10 +36,10 @@ return [
     ],
 
     'vietqr' => [
-        'bank_id' => env('BANK_ID', 'VCB'),
-        'bank_name' => env('BANK_NAME', 'Vietcombank (VCB) - CN TP.HCM'),
-        'bank_account' => env('BANK_ACCOUNT', '1029384756'),
-        'bank_account_name' => env('BANK_ACCOUNT_NAME', 'SHINE BEAUTY COSMETICS'),
+        'bank_id' => env('BANK_ID', 'MB'),
+        'bank_name' => env('BANK_NAME', 'MB Bank (Quân Đội)'),
+        'bank_account' => env('BANK_ACCOUNT', '0989891270'),
+        'bank_account_name' => env('BANK_ACCOUNT_NAME', 'Nguyễn Thanh Phong'),
         'qr_template' => env('QR_TEMPLATE', 'compact2'),
         'payment_timeout_minutes' => (int) env('PAYMENT_TIMEOUT_MINUTES', 15),
     ],

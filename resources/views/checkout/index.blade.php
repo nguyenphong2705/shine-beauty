@@ -13,7 +13,6 @@
     $shippingFee = $shippingFee ?? (($subtotal > 0 && $afterDiscount < $freeShippingThreshold) ? $standardShippingFee : 0);
     $amountNeededForFreeShip = $amountNeededForFreeShip ?? max(0, $freeShippingThreshold - $afterDiscount);
     $totalAmount = $totalAmount ?? ($subtotal > 0 ? ($afterDiscount + $vatAmount + $shippingFee) : 0);
-    $selectedPaymentMethod = old('payment_method', 'COD');
 @endphp
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -57,7 +56,7 @@
                             Đơn Hàng <span data-bind-order-code>{{ $orderCodeDisplay }}</span> (#ORDER-{{ $successOrder->id }}) — Chờ Chuyển Khoản
                         </h1>
                         <p class="text-sm text-stone-600 leading-relaxed max-w-xl mx-auto">
-                            Vui lòng quét mã <strong>VietQR</strong> bên dưới bằng ứng dụng Ngân hàng. Hệ thống <strong>SePay Webhook</strong> sẽ tự động đối chiếu số tiền và nội dung chuyển khoản để xác nhận thanh toán tức thì.
+                            Vui lòng quét mã <strong>VietQR</strong> bên dưới bằng ứng dụng Ngân hàng, sau đó nhập đúng số tiền và nội dung chuyển khoản hiển thị. Hệ thống <strong>SePay Webhook</strong> sẽ tự động đối chiếu số tiền và nội dung chuyển khoản để xác nhận thanh toán tức thì.
                         </p>
 
                         <!-- Giao diện Bank Transfer Payment chuyên nghiệp -->
@@ -81,7 +80,7 @@
                                          src="{{ $vietQrInfo['qr_image_url'] }}"
                                          onerror="this.onerror=null;this.src='{{ $vietQrInfo['fallback_qr_url'] }}';"
                                          alt="Mã QR Ngân hàng VietQR"
-                                         class="w-44 h-44 sm:w-52 sm:h-52 object-contain rounded-xl">
+                                         class="w-full max-w-xs h-auto object-contain rounded-xl">
                                     <span class="text-[11px] text-blue-700 font-semibold mt-2 text-center">
                                         📷 Mở App Ngân hàng bất kỳ để quét mã QR
                                     </span>
@@ -743,197 +742,21 @@
                                 2. Phương Thức Thanh Toán
                             </h2>
 
-                            <!-- 3 Payment Options: COD, Bank QR, MoMo QR -->
-                            <div class="grid grid-cols-1 gap-3">
-                                <label data-payment-card="COD" class="p-4 rounded-2xl border-2 transition flex items-start gap-3 cursor-pointer {{ $selectedPaymentMethod === 'COD' ? 'border-sage-500 bg-sage-50/70 shadow-xs' : 'border-sage-200 bg-[#F5FAF7] hover:bg-sage-50/40' }}">
-                                    <input type="radio" name="payment_method" value="COD" form="checkout-form" {{ $selectedPaymentMethod === 'COD' ? 'checked' : '' }} onchange="switchPaymentMethod('COD')" class="mt-1 accent-sage-500">
-                                    <div>
-                                        <p class="text-sm font-bold text-stone-800">💵 Thanh toán COD</p>
-                                        <p class="text-[11px] text-stone-500 mt-0.5 leading-snug">Kiểm tra tem niêm phong khi nhận hàng rồi thanh toán</p>
-                                    </div>
+                            <div class="grid gap-3">
+                                <label class="flex items-start gap-3 rounded-2xl border border-sage-200 bg-white p-4 cursor-pointer">
+                                    <input type="radio" name="payment_method" value="COD" form="checkout-form" {{ old('payment_method', 'COD') === 'COD' ? 'checked' : '' }} onchange="switchPaymentMethod('COD')" class="mt-1 accent-sage-500">
+                                    <span><strong class="block text-sm text-stone-800">Thanh toán khi nhận hàng (COD)</strong><span class="text-xs text-stone-600">Thanh toán khi bạn nhận hàng.</span></span>
                                 </label>
-
-                                <label data-payment-card="BANK_TRANSFER" class="p-4 rounded-2xl border-2 transition flex items-start gap-3 cursor-pointer {{ $selectedPaymentMethod === 'BANK_TRANSFER' ? 'border-blue-500 bg-blue-50/50 shadow-xs' : 'border-sage-200 bg-[#F5FAF7] hover:bg-sage-50/40' }}">
-                                    <input type="radio" name="payment_method" value="BANK_TRANSFER" form="checkout-form" {{ $selectedPaymentMethod === 'BANK_TRANSFER' ? 'checked' : '' }} onchange="switchPaymentMethod('BANK_TRANSFER')" class="mt-1 accent-blue-600">
-                                    <div>
-                                        <p class="text-sm font-bold text-stone-800">🏦 Mã QR Ngân Hàng</p>
-                                        <p class="text-[11px] text-stone-500 mt-0.5 leading-snug">Quét mã VietQR 24/7 tự động điền số tiền & nội dung</p>
-                                    </div>
-                                </label>
-
-                                <label data-payment-card="MOMO_QR" class="p-4 rounded-2xl border-2 transition flex items-start gap-3 cursor-pointer {{ $selectedPaymentMethod === 'MOMO_QR' ? 'border-[#A50064] bg-pink-50/50 shadow-xs' : 'border-sage-200 bg-[#F5FAF7] hover:bg-sage-50/40' }}">
-                                    <input type="radio" name="payment_method" value="MOMO_QR" form="checkout-form" {{ $selectedPaymentMethod === 'MOMO_QR' ? 'checked' : '' }} onchange="switchPaymentMethod('MOMO_QR')" class="mt-1 accent-[#A50064]">
-                                    <div>
-                                        <p class="text-sm font-bold text-stone-800">📱 Mã QR Ví MoMo</p>
-                                        <p class="text-[11px] text-stone-500 mt-0.5 leading-snug">Quét mã QR bằng ứng dụng Ví điện tử MoMo tức thì</p>
-                                    </div>
+                                <label class="flex items-start gap-3 rounded-2xl border border-blue-200 bg-white p-4 cursor-pointer">
+                                    <input type="radio" name="payment_method" value="BANK_TRANSFER" form="checkout-form" {{ old('payment_method') === 'BANK_TRANSFER' ? 'checked' : '' }} onchange="switchPaymentMethod('BANK_TRANSFER')" class="mt-1 accent-blue-600">
+                                    <span><strong class="block text-sm text-stone-800">Thanh toán bằng mã QR MB Bank</strong><span class="text-xs text-stone-600">Quét mã sau khi đặt hàng.</span></span>
                                 </label>
                             </div>
-
-                            <!-- PANEL A: BANK QR CODE (VietQR) -->
-                            <div id="payment-panel-bank" class="{{ $selectedPaymentMethod === 'BANK_TRANSFER' ? 'block' : 'hidden' }} rounded-3xl border-2 border-blue-200 bg-gradient-to-br from-blue-50/70 via-white to-blue-50/40 p-4 sm:p-5 space-y-4">
-                                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-100 pb-3">
-                                    <div>
-                                        <span class="text-[10px] font-bold uppercase tracking-widest text-blue-600 block">Chuyển Khoản Nhanh 24/7 (VietQR Napas)</span>
-                                        <h3 class="font-serif text-base font-bold text-stone-800">Quét Mã QR Ngân Hàng Để Thanh Toán</h3>
-                                    </div>
-                                    <!-- Cho phép đổi ngân hàng nhận nếu khách muốn -->
-                                    <div class="inline-flex rounded-xl bg-white p-1 border border-blue-200 text-xs font-semibold">
-                                        <button type="button" onclick="selectBankAccount('VCB', 'Vietcombank (VCB)', '1029384756', 'SHINE BEAUTY COSMETICS', this)"
-                                            class="bank-tab-btn px-2.5 py-1 rounded-lg bg-blue-600 text-white transition">
-                                            Vietcombank
-                                        </button>
-                                        <button type="button" onclick="selectBankAccount('MB', 'MB Bank (Quân Đội)', '8888686899', 'SHINE BEAUTY COSMETICS', this)"
-                                            class="bank-tab-btn px-2.5 py-1 rounded-lg text-stone-600 hover:text-blue-600 transition">
-                                            MB Bank
-                                        </button>
-                                        <button type="button" onclick="selectBankAccount('TCB', 'Techcombank (TCB)', '19038889996868', 'SHINE BEAUTY COSMETICS', this)"
-                                            class="bank-tab-btn px-2.5 py-1 rounded-lg text-stone-600 hover:text-blue-600 transition">
-                                            Techcombank
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-1 gap-4 items-center">
-                                    <!-- QR Image Box -->
-                                    <div class="flex flex-col items-center justify-center bg-white p-4 rounded-2xl border border-blue-200 shadow-xs">
-                                        <img id="bank-qr-img"
-                                             src="https://img.vietqr.io/image/VCB-1029384756-compact2.png?amount={{ $totalAmount }}&addInfo={{ urlencode('SHINE ' . (old('phone', auth()->user()->phone ?? 'THANHTOAN'))) }}&accountName={{ urlencode('SHINE BEAUTY COSMETICS') }}"
-                                             onerror="this.onerror=null;this.src='https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=8&data=' + encodeURIComponent('BANK:VCB|ACC:1029384756|NAME:SHINE BEAUTY COSMETICS|AMOUNT:{{ $totalAmount }}');"
-                                             alt="Mã QR Chuyển Khoản Ngân Hàng"
-                                             class="w-48 h-48 object-contain rounded-xl">
-                                        <p class="text-[11px] font-semibold text-blue-700 mt-2 text-center">
-                                            📷 Mở App Ngân hàng bất kỳ để quét mã
-                                        </p>
-                                    </div>
-
-                                    <!-- Bank Info Details -->
-                                    <div class="space-y-2.5 text-xs">
-                                        <div class="bg-white p-3 rounded-2xl border border-blue-100">
-                                            <span class="text-stone-400 block">Ngân hàng thụ hưởng:</span>
-                                            <strong id="bank-info-name" class="text-stone-800 text-sm">Vietcombank (VCB)</strong>
-                                        </div>
-
-                                        <div class="bg-white p-3 rounded-2xl border border-blue-100 flex items-center justify-between gap-2">
-                                            <div>
-                                                <span class="text-stone-400 block">Số tài khoản nhận:</span>
-                                                <strong id="bank-info-acc" class="font-mono text-base text-blue-700">1029384756</strong>
-                                                <span id="bank-info-owner" class="block text-[11px] text-stone-500 font-medium">Chủ TK: SHINE BEAUTY COSMETICS</span>
-                                            </div>
-                                            <button type="button" onclick="copyText(document.getElementById('bank-info-acc').textContent, this)"
-                                                class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-[11px] flex-shrink-0">
-                                                Sao chép STK
-                                            </button>
-                                        </div>
-
-                                        <div class="bg-white p-3 rounded-2xl border border-blue-100 flex items-center justify-between gap-2">
-                                            <div>
-                                                <span class="text-stone-400 block">Số tiền cần chuyển:</span>
-                                                <strong id="bank-qr-amount-text" class="text-base text-emerald-600">{{ number_format($totalAmount, 0, ',', '.') }}₫</strong>
-                                            </div>
-                                            <button type="button" onclick="copyText(String(checkoutTotalAmount), this)"
-                                                class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[11px] flex-shrink-0">
-                                                Chép số tiền
-                                            </button>
-                                        </div>
-
-                                        <div class="bg-white p-3 rounded-2xl border border-blue-100 flex items-center justify-between gap-2">
-                                            <div>
-                                                <span class="text-stone-400 block">Nội dung chuyển khoản:</span>
-                                                <strong id="bank-transfer-note" class="font-mono text-sm text-stone-900">SHINE {{ preg_replace('/\s+/', '', old('phone', auth()->user()->phone ?? 'SDT')) }}</strong>
-                                            </div>
-                                            <button type="button" onclick="copyText(document.getElementById('bank-transfer-note').textContent, this)"
-                                                class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-[11px] flex-shrink-0">
-                                                Chép nội dung
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <p class="text-[11px] text-blue-800 bg-blue-100/70 px-3.5 py-2 rounded-xl">
-                                    💡 <strong>Lưu ý xác thực:</strong> Sau khi bấm <strong>"Hoàn Tất Đặt Hàng"</strong>, đơn hàng sẽ ở trạng thái <strong>Đơn hàng chưa thanh toán thành công</strong> cho đến khi hệ thống xác thực bạn đã chuyển khoản đúng số tiền qua mã QR.
-                                </p>
-                            </div>
-
-                            <!-- PANEL B: MOMO QR CODE -->
-                            <div id="payment-panel-momo" class="{{ $selectedPaymentMethod === 'MOMO_QR' ? 'block' : 'hidden' }} rounded-3xl border-2 border-pink-300 bg-gradient-to-br from-[#FDF2F8] via-white to-pink-50/60 p-4 sm:p-5 space-y-4">
-                                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pink-200 pb-3">
-                                    <div class="flex items-center gap-2.5">
-                                        <div class="w-9 h-9 rounded-xl bg-[#A50064] text-white font-bold flex items-center justify-center text-xs shadow-xs">
-                                            MoMo
-                                        </div>
-                                        <div>
-                                            <span class="text-[10px] font-bold uppercase tracking-widest text-[#A50064] block">Thanh Toán Ví Điện Tử MoMo</span>
-                                            <h3 class="font-serif text-base font-bold text-stone-800">Quét Mã QR MoMo Để Thanh Toán</h3>
-                                        </div>
-                                    </div>
-                                    <span class="text-xs font-bold bg-[#A50064] text-white px-3 py-1 rounded-full">Cần Xác Thực Chuyển Khoản</span>
-                                </div>
-
-                                <div class="grid grid-cols-1 gap-4 items-center">
-                                    <!-- MoMo QR Image Box -->
-                                    <div class="flex flex-col items-center justify-center bg-white p-4 rounded-2xl border-2 border-pink-200 shadow-xs">
-                                        <div class="relative p-2 rounded-2xl bg-white border border-pink-100">
-                                            <img id="momo-qr-img"
-                                                 src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=A50064&bgcolor=FFFFFF&margin=6&data={{ urlencode('2|99|0901000888|SHINE BEAUTY COSMETICS|admin@luminabeauty.vn|0|0|' . $totalAmount . '|SHINE ' . preg_replace('/\s+/', '', old('phone', auth()->user()->phone ?? 'SDT')) . '|transfer_myqr') }}"
-                                                 alt="Mã QR Ví MoMo"
-                                                 class="w-44 h-44 object-contain rounded-xl">
-                                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                                <span class="bg-[#A50064] text-white text-[10px] font-extrabold px-2 py-1 rounded-lg shadow-sm border-2 border-white">
-                                                    MoMo
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <p class="text-[11px] font-semibold text-[#A50064] mt-2 text-center">
-                                            📱 Mở ứng dụng MoMo → Chọn "Quét Mã"
-                                        </p>
-                                    </div>
-
-                                    <!-- MoMo Wallet Details -->
-                                    <div class="space-y-2.5 text-xs">
-                                        <div class="bg-white p-3 rounded-2xl border border-pink-100">
-                                            <span class="text-stone-400 block">Chủ tài khoản Ví MoMo:</span>
-                                            <strong class="text-stone-800 text-sm">SHINE BEAUTY COSMETICS</strong>
-                                        </div>
-
-                                        <div class="bg-white p-3 rounded-2xl border border-pink-100 flex items-center justify-between gap-2">
-                                            <div>
-                                                <span class="text-stone-400 block">Số điện thoại nhận tiền MoMo:</span>
-                                                <strong id="momo-phone-acc" class="font-mono text-base text-[#A50064]">0901000888</strong>
-                                            </div>
-                                            <button type="button" onclick="copyText('0901000888', this)"
-                                                class="px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-[#A50064] font-bold text-[11px] flex-shrink-0">
-                                                Sao chép SĐT
-                                            </button>
-                                        </div>
-
-                                        <div class="bg-white p-3 rounded-2xl border border-pink-100 flex items-center justify-between gap-2">
-                                            <div>
-                                                <span class="text-stone-400 block">Số tiền thanh toán:</span>
-                                                <strong id="momo-qr-amount-text" class="text-base text-[#A50064]">{{ number_format($totalAmount, 0, ',', '.') }}₫</strong>
-                                            </div>
-                                            <button type="button" onclick="copyText(String(checkoutTotalAmount), this)"
-                                                class="px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-[#A50064] font-bold text-[11px] flex-shrink-0">
-                                                Chép số tiền
-                                            </button>
-                                        </div>
-
-                                        <div class="bg-white p-3 rounded-2xl border border-pink-100 flex items-center justify-between gap-2">
-                                            <div>
-                                                <span class="text-stone-400 block">Lời nhắn chuyển tiền MoMo:</span>
-                                                <strong id="momo-transfer-note" class="font-mono text-sm text-stone-900">SHINE {{ preg_replace('/\s+/', '', old('phone', auth()->user()->phone ?? 'SDT')) }}</strong>
-                                            </div>
-                                            <button type="button" onclick="copyText(document.getElementById('momo-transfer-note').textContent, this)"
-                                                class="px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-[#A50064] font-bold text-[11px] flex-shrink-0">
-                                                Chép lời nhắn
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <p class="text-[11px] text-[#A50064] bg-pink-100/70 px-3.5 py-2 rounded-xl">
-                                    💡 <strong>Lưu ý xác thực:</strong> Sau khi nhấn <strong>"Hoàn Tất Đặt Hàng"</strong>, đơn hàng sẽ ở trạng thái <strong>Đơn hàng chưa thanh toán thành công</strong> cho đến khi giao dịch chuyển khoản Ví MoMo qua mã QR được xác thực thành công.
-                                </p>
+                            <div id="payment-panel-bank" class="{{ old('payment_method', 'COD') === 'BANK_TRANSFER' ? '' : 'hidden' }} rounded-2xl border-2 border-blue-200 bg-blue-50/70 p-4 space-y-2 text-sm text-stone-700">
+                                <p class="font-bold text-stone-800">Chuyển khoản ngân hàng MB Bank (Quân Đội)</p>
+                                <p>Số tài khoản: <strong>0989891270</strong></p>
+                                <p>Chủ tài khoản: <strong>Nguyễn Thanh Phong</strong></p>
+                                <p>Sau khi đặt hàng, vui lòng quét mã QR và nhập đúng số tiền cùng nội dung chuyển khoản được hiển thị để đối soát đơn hàng.</p>
                             </div>
 
                             <button type="submit" id="checkout-submit-btn" form="checkout-form" class="w-full bg-sage-500 hover:bg-sage-600 text-white font-semibold py-4 px-8 rounded-full shadow-lg shadow-sage-200 transition text-base cursor-pointer">

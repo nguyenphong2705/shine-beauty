@@ -12,7 +12,7 @@ use Tests\TestCase;
 
 class VietQRAndSePayServiceTest extends TestCase
 {
-    public function test_vietqr_service_generates_accurate_qr_url_from_backend_config(): void
+    public function test_vietqr_service_returns_static_qr_and_order_details(): void
     {
         config([
             'services.vietqr.bank_id' => 'VCB',
@@ -34,9 +34,8 @@ class VietQRAndSePayServiceTest extends TestCase
         $this->assertSame('1029384756', $qr['account_number']);
         $this->assertSame(650000, $qr['amount']);
         $this->assertSame('DH2611150099', $qr['transfer_content']);
-        $this->assertStringContainsString('https://img.vietqr.io/image/VCB-1029384756-compact2.png', $qr['qr_image_url']);
-        $this->assertStringContainsString('amount=650000', $qr['qr_image_url']);
-        $this->assertStringContainsString('addInfo=DH2611150099', $qr['qr_image_url']);
+        $this->assertSame(asset('qr-bank.jpg'), $qr['qr_image_url']);
+        $this->assertSame($qr['qr_image_url'], $qr['fallback_qr_url']);
     }
 
     public function test_sepay_webhook_signature_verification(): void

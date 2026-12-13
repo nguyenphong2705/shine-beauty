@@ -48,7 +48,7 @@ class StoreOrderRequest extends FormRequest
             'full_address' => ['required', 'string', 'max:500'],
             'shipping_mode' => ['nullable', 'string', Rule::in(['FLAT_RATE', 'ZONE_BASED'])],
             'note' => ['nullable', 'string', 'max:1000'],
-            'payment_method' => ['required', 'string', Rule::in(['COD', 'BANK_TRANSFER', 'MOMO_QR'])],
+            'payment_method' => ['required', 'string', Rule::in(['COD', 'BANK_TRANSFER'])],
         ];
     }
 

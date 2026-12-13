@@ -46,25 +46,8 @@ class VietQRService
         $amount = max(0, (int) $order->total_amount);
         $transferContent = trim($customTransferContent ?: $order->transfer_content);
 
-        $qrImageUrl = sprintf(
-            'https://img.vietqr.io/image/%s-%s-%s.png?amount=%d&addInfo=%s&accountName=%s',
-            rawurlencode($cfg['bank_id']),
-            rawurlencode($cfg['bank_account']),
-            rawurlencode($cfg['qr_template']),
-            $amount,
-            urlencode($transferContent),
-            urlencode($cfg['bank_account_name'])
-        );
-
-        $fallbackPayload = implode('|', [
-            $cfg['bank_id'],
-            $cfg['bank_account'],
-            $cfg['bank_account_name'],
-            (string) $amount,
-            $transferContent,
-        ]);
-
-        $fallbackQrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=' . urlencode($fallbackPayload);
+        $qrImageUrl = asset('qr-bank.jpg');
+        $fallbackQrUrl = $qrImageUrl;
 
         return [
             'bank_id' => $cfg['bank_id'],

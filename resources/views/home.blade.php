@@ -44,7 +44,7 @@
                 <!-- Right Column -->
                 <div class="lg:col-span-5 relative">
                     <div class="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl shadow-sage-200/80 border-4 sm:border-8 border-white aspect-[4/5] max-w-md mx-auto lg:max-w-none">
-                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1000&q=85" alt="SHINE Beauty Skincare Collection" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1000&q=85" alt="SHINE Beauty Skincare Collection" fetchpriority="high" decoding="async" width="800" height="1000" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-stone-900/50 via-transparent to-transparent flex items-end p-4 sm:p-8">
                             <div class="bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl w-full shadow-lg">
                                 <span class="inline-flex items-center gap-1 bg-[#D4728C] text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-2xs border border-[#C25E79]">✦ Best Seller Tuần Này</span>
@@ -73,7 +73,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-6">
             @foreach($categories as $cat)
                 <a href="{{ route('products.index', ['danh-muc' => $cat->slug]) }}" class="group relative h-48 sm:h-72 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-sage-100">
-                    <img src="{{ $cat->image }}" alt="{{ $cat->name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <img src="{{ $cat->image }}" alt="{{ $cat->name }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-900/20 to-transparent flex flex-col justify-end p-3.5 sm:p-6">
                         <h3 class="font-serif text-base sm:text-2xl font-bold text-white group-hover:text-sage-200 transition leading-snug">{{ $cat->name }}</h3>
                         <span class="text-[11px] sm:text-xs font-medium text-sage-200 mt-1">Khám phá ({{ $cat->products_count }} SP) →</span>
@@ -82,7 +82,7 @@
             @endforeach
 
             <a href="{{ route('blog.index') }}" class="group relative h-48 sm:h-72 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-sage-100 col-span-2 sm:col-span-1">
-                <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&q=80" alt="Blog Mỹ Phẩm & Chăm Sóc Da" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" onerror="this.onerror=null;this.src='{{ \App\Http\Controllers\BlogController::FALLBACK_BLOG_IMAGE }}';">
+                <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&q=80" alt="Blog Mỹ Phẩm & Chăm Sóc Da" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" onerror="this.onerror=null;this.src='{{ \App\Http\Controllers\BlogController::FALLBACK_BLOG_IMAGE }}';">
                 <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-900/30 to-transparent flex flex-col justify-end p-3.5 sm:p-6">
                     <span class="inline-block w-fit bg-sage-500 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5">Cẩm Nang</span>
                     <h3 class="font-serif text-base sm:text-2xl font-bold text-white group-hover:text-sage-200 transition leading-snug">Blog Chăm Sóc Da</h3>
@@ -251,7 +251,7 @@
                 <article class="bg-white rounded-3xl border border-sage-100 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col justify-between group">
                     <div>
                         <a href="{{ route('blog.show', $bPost['slug']) }}" class="block relative h-52 overflow-hidden bg-sage-50">
-                            <img src="{{ $bPost['image'] }}" alt="{{ $bPost['title'] }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='{{ \App\Http\Controllers\BlogController::FALLBACK_BLOG_IMAGE }}';">
+                            <img src="{{ $bPost['image'] }}" alt="{{ $bPost['title'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='{{ \App\Http\Controllers\BlogController::FALLBACK_BLOG_IMAGE }}';">
                             <span class="absolute top-3 left-3 bg-white/95 text-sage-700 border border-sage-200 text-[11px] font-bold px-3 py-1 rounded-full">
                                 {{ $bPost['category'] }}
                             </span>
