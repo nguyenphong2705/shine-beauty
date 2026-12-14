@@ -1026,6 +1026,12 @@
                                 </button>
                             </div>
 
+                            <div>
+                                <label for="product-image-url" class="block text-xs font-semibold text-stone-600 mb-1">Đường dẫn ảnh có sẵn</label>
+                                <input type="text" id="product-image-url" name="image_url" value="{{ old('image_url') }}" placeholder="https://... hoặc /images/products/..." class="w-full px-2.5 py-2 text-xs sm:text-sm rounded-2xl border border-stone-200 bg-white">
+                                <p class="mt-1 text-[11px] text-stone-500">Trên Vercel, dùng đường dẫn ảnh trực tuyến hoặc ảnh có sẵn trong dự án; không tải ảnh trực tiếp từ máy.</p>
+                            </div>
+
                             @if($editingProduct)
                                 <label class="flex items-center gap-2 pt-2 border-t border-sage-200/60 text-xs text-red-600 font-medium cursor-pointer">
                                     <input type="checkbox" id="remove-existing-image" name="remove_image" value="1" class="rounded accent-red-500" onchange="toggleRemoveExistingImage(this)">

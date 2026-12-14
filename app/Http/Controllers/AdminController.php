@@ -528,6 +528,12 @@ class AdminController extends Controller
             return null;
         }
 
+        if (env('VERCEL')) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'image_file' => 'Vercel không hỗ trợ tải ảnh trực tiếp. Hãy nhập đường dẫn ảnh có sẵn.',
+            ]);
+        }
+
         $file = $request->file('image_file');
         $uploadDir = public_path('uploads/products');
         if (!is_dir($uploadDir)) {
@@ -557,6 +563,10 @@ class AdminController extends Controller
             'image' => 'required|image|mimes:jpeg,png,jpg,webp,gif|max:5120',
         ]);
 
+        if (env('VERCEL')) {
+            return response()->json(['error' => 'Vercel không hỗ trợ tải ảnh trực tiếp. Hãy sử dụng đường dẫn ảnh có sẵn.'], 422);
+        }
+
         $file = $request->file('image');
         $uploadDir = public_path('uploads/products');
         if (!is_dir($uploadDir)) {
@@ -580,7 +590,7 @@ class AdminController extends Controller
      */
     private function deleteLocalProductImages(?array $images): void
     {
-        if (!is_array($images)) {
+        if (env('VERCEL') || !is_array($images)) {
             return;
         }
 
@@ -624,6 +634,7 @@ class AdminController extends Controller
             'volume' => 'required|string|max:100',
             'stock' => 'nullable|integer|min:0',
             'image_file' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:5120',
+            'image_url' => ['nullable', 'string', 'max:2048', 'regex:~^(https?://|/images/)~i'],
             'ingredients' => 'nullable|string',
             'description' => 'nullable|string',
         ]);
@@ -648,7 +659,7 @@ class AdminController extends Controller
             'volume' => $validated['volume'],
             'stock' => isset($validated['stock']) ? (int) $validated['stock'] : 20,
             'images' => [
-                $uploadedPath ?? 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80',
+                $uploadedPath ?? ($validated['image_url'] ?? null) ?? 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80',
             ],
             'ingredients' => $validated['ingredients'] ?? 'Aqua, Niacinamide 10%, Hyaluronic Acid, Panthenol (Vitamin B5), Tocopherol.',
             'description' => $validated['description'] ?? 'Sản phẩm mỹ phẩm chính hãng cao cấp phân phối tại Shine Beauty.',
@@ -688,6 +699,7 @@ class AdminController extends Controller
             'volume' => 'required|string|max:100',
             'stock' => 'nullable|integer|min:0',
             'image_file' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:5120',
+            'image_url' => ['nullable', 'string', 'max:2048', 'regex:~^(https?://|/images/)~i'],
             'remove_image' => 'nullable|boolean',
             'ingredients' => 'nullable|string',
             'description' => 'nullable|string',
@@ -699,6 +711,9 @@ class AdminController extends Controller
         if ($uploadedPath) {
             $this->deleteLocalProductImages($product->images);
             $images = [$uploadedPath];
+        } elseif (!empty($validated['image_url'])) {
+            $this->deleteLocalProductImages($product->images);
+            $images = [$validated['image_url']];
         } elseif ($request->boolean('remove_image')) {
             $this->deleteLocalProductImages($product->images);
             $images = ['https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80'];
