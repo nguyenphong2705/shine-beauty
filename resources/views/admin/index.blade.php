@@ -290,6 +290,7 @@
                         </span>
                         <span class="flex-shrink-0 min-w-[26px] text-center text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded-full {{ ($unreadChatsCount ?? 0) > 0 ? 'bg-red-500 text-white' : ($activePage === 'chats' ? 'bg-white/20 text-white' : 'bg-stone-800 text-sage-300') }}">{{ $unreadChatsCount ?? 0 }}</span>
                     </a>
+                    <a href="{{ route('admin.accounts.index') }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-stone-300 hover:bg-stone-800 hover:text-white transition"><span>👤</span><span>8. Quản lý tài khoản</span></a>
                 </nav>
             </div>
 

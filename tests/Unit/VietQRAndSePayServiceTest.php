@@ -12,7 +12,7 @@ use Tests\TestCase;
 
 class VietQRAndSePayServiceTest extends TestCase
 {
-    public function test_vietqr_service_returns_static_qr_and_order_details(): void
+    public function test_vietqr_service_returns_dynamic_qr_and_order_details(): void
     {
         config([
             'services.vietqr.bank_id' => 'VCB',
@@ -34,13 +34,13 @@ class VietQRAndSePayServiceTest extends TestCase
         $this->assertSame('1029384756', $qr['account_number']);
         $this->assertSame(650000, $qr['amount']);
         $this->assertSame('DH2611150099', $qr['transfer_content']);
-        $this->assertSame(asset('qr-bank.jpg'), $qr['qr_image_url']);
+        $this->assertSame('https://img.vietqr.io/image/VCB-1029384756-compact2.png?amount=650000&addInfo=DH2611150099&accountName=SHINE%20BEAUTY%20COSMETICS', $qr['qr_image_url']);
         $this->assertSame($qr['qr_image_url'], $qr['fallback_qr_url']);
     }
 
     public function test_sepay_webhook_signature_verification(): void
     {
-        config(['services.sepay.webhook_token' => 'my_super_secret_sepay_key']);
+        config(['services.sepay.webhook_auth' => 'apikey', 'services.sepay.webhook_token' => 'my_super_secret_sepay_key']);
 
         $sePayService = app(SePayService::class);
 
@@ -54,5 +54,25 @@ class VietQRAndSePayServiceTest extends TestCase
 
         $missingHeaderRequest = Request::create('/api/webhooks/sepay', 'POST');
         $this->assertFalse($sePayService->verifyWebhookSignature($missingHeaderRequest));
+    }
+
+    public function test_hmac_verifies_raw_body_and_timestamp(): void
+    {
+        config(['services.sepay.webhook_auth' => 'hmac', 'services.sepay.webhook_secret' => 'test-secret']);
+        $service = app(SePayService::class);
+        $body = '{"id":123,"amount":1000}';
+        $timestamp = (string) time();
+        $request = Request::create('/api/webhooks/sepay', 'POST', [], [], [], [], $body);
+        $request->headers->set('X-SePay-Timestamp', $timestamp);
+        $request->headers->set('X-SePay-Signature', 'sha256='.hash_hmac('sha256', $timestamp.'.'.$body, 'test-secret'));
+        $this->assertTrue($service->verifyWebhookSignature($request));
+
+        $request->headers->set('X-SePay-Signature', 'sha256='.str_repeat('0', 64));
+        $this->assertFalse($service->verifyWebhookSignature($request));
+
+        $old = (string) (time() - 301);
+        $request->headers->set('X-SePay-Timestamp', $old);
+        $request->headers->set('X-SePay-Signature', 'sha256='.hash_hmac('sha256', $old.'.'.$body, 'test-secret'));
+        $this->assertFalse($service->verifyWebhookSignature($request));
     }
 }

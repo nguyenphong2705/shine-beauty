@@ -36,18 +36,20 @@ return [
     ],
 
     'vietqr' => [
-        'bank_id' => env('BANK_ID', 'MB'),
+        'bank_id' => env('BANK_ID', env('SEPAY_BANK_CODE', 'MB')),
         'bank_name' => env('BANK_NAME', 'MB Bank (Quân Đội)'),
-        'bank_account' => env('BANK_ACCOUNT', '0989891270'),
-        'bank_account_name' => env('BANK_ACCOUNT_NAME', 'Nguyễn Thanh Phong'),
+        'bank_account' => env('BANK_ACCOUNT', env('SEPAY_BANK_ACCOUNT', '0989891270')),
+        'bank_account_name' => env('BANK_ACCOUNT_NAME', env('SEPAY_BANK_HOLDER', 'Nguyễn Thanh Phong')),
         'qr_template' => env('QR_TEMPLATE', 'compact2'),
         'payment_timeout_minutes' => (int) env('PAYMENT_TIMEOUT_MINUTES', 15),
     ],
 
     'sepay' => [
-        'webhook_token' => env('SEPAY_WEBHOOK_TOKEN', 'sepay_secret_webhook_token_2026'),
+        'webhook_auth' => env('SEPAY_WEBHOOK_AUTH', 'apikey'),
+        'webhook_secret' => env('SEPAY_WEBHOOK_SECRET', ''),
+        'webhook_token' => env('SEPAY_WEBHOOK_TOKEN', ''),
         'api_token' => env('SEPAY_API_TOKEN', ''),
-        'match_prefix' => env('SEPAY_MATCH_PREFIX', 'DH'),
+        'match_prefix' => env('SEPAY_MATCH_PREFIX', env('SEPAY_PAYMENT_PREFIX', 'DH')),
     ],
 
     'sms' => [

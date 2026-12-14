@@ -26,6 +26,23 @@ class SePayService
      */
     public function verifyWebhookSignature(Request $request): bool
     {
+        $mode = strtolower(trim((string) config('services.sepay.webhook_auth', 'apikey')));
+        if ($mode === 'hmac') {
+            $secret = (string) config('services.sepay.webhook_secret', '');
+            $timestamp = (string) $request->header('X-SePay-Timestamp', '');
+            $signature = (string) $request->header('X-SePay-Signature', '');
+            if ($secret === '' || !ctype_digit($timestamp) || abs(time() - (int) $timestamp) > 300) {
+                return false;
+            }
+
+            $expected = 'sha256='.hash_hmac('sha256', $timestamp.'.'.$request->getContent(), $secret);
+            return hash_equals($expected, $signature);
+        }
+
+        if ($mode !== 'apikey') {
+            return false;
+        }
+
         $configuredToken = trim((string) config('services.sepay.webhook_token', ''));
         if ($configuredToken === '') {
             Log::error('SePay webhook token is not configured in services.sepay.webhook_token');

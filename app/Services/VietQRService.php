@@ -46,7 +46,14 @@ class VietQRService
         $amount = max(0, (int) $order->total_amount);
         $transferContent = trim($customTransferContent ?: $order->transfer_content);
 
-        $qrImageUrl = asset('qr-bank.jpg');
+        $imagePath = implode('-', array_map('rawurlencode', [
+            $cfg['bank_id'], $cfg['bank_account'], $cfg['qr_template'],
+        ]));
+        $qrImageUrl = 'https://img.vietqr.io/image/'.$imagePath.'.png?'.http_build_query([
+            'amount' => $amount,
+            'addInfo' => $transferContent,
+            'accountName' => $cfg['bank_account_name'],
+        ], '', '&', PHP_QUERY_RFC3986);
         $fallbackQrUrl = $qrImageUrl;
 
         return [

@@ -82,16 +82,6 @@
                             </select>
                         </div>
 
-                        <!-- Sort -->
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Sắp xếp</label>
-                            <select name="sap-xep" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7]">
-                                <option value="moi-nhat" {{ $filters['sort'] === 'moi-nhat' ? 'selected' : '' }}>Mới nhất</option>
-                                <option value="gia-tang-dan" {{ $filters['sort'] === 'gia-tang-dan' ? 'selected' : '' }}>Giá tăng dần</option>
-                                <option value="gia-giam-dan" {{ $filters['sort'] === 'gia-giam-dan' ? 'selected' : '' }}>Giá giảm dần</option>
-                                <option value="ten-a-z" {{ $filters['sort'] === 'ten-a-z' ? 'selected' : '' }}>Tên A → Z</option>
-                            </select>
-                        </div>
                     </div>
 
                     <!-- Price Range Filter (gia-tu / gia-den) -->
@@ -241,6 +231,10 @@
     // Select thay đổi → áp dụng ngay
     form.addEventListener('change', e => {
         if (e.target.tagName === 'SELECT') navigate(buildUrlFromForm());
+    });
+
+    results.addEventListener('change', e => {
+        if (e.target.matches('[data-price-sort]')) navigate(buildUrlFromForm());
     });
 
     // Ô tìm kiếm / giá → debounce để hạn chế gọi API

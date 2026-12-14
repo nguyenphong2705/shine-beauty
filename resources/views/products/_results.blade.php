@@ -3,7 +3,7 @@
     <p class="text-sm text-stone-600">
         Hiển thị <span class="font-bold text-sage-600">{{ $products->total() }}</span> sản phẩm phù hợp
     </p>
-    <div class="flex flex-wrap gap-2">
+    <div class="flex flex-wrap items-center gap-2">
         @if($activeCategory)
             <span class="text-xs bg-sage-50 text-sage-700 px-3 py-1 rounded-full font-medium">{{ $activeCategory->name }}</span>
         @endif
@@ -13,6 +13,14 @@
         @if($filters['skin_type'])
             <span class="text-xs bg-sage-50 text-sage-700 px-3 py-1 rounded-full font-medium">Loại da: {{ $filters['skin_type'] }}</span>
         @endif
+        <label for="product-price-sort" class="text-sm text-stone-600">Sắp xếp:</label>
+        <select id="product-price-sort" name="sap-xep" form="product-filter-form" data-price-sort class="px-3 py-2 text-sm rounded-xl border border-sage-200 bg-white text-stone-700">
+            <option value="moi-nhat" @selected($filters['sort'] === 'moi-nhat')>Mới nhất</option>
+            <option value="gia-tang-dan" @selected($filters['sort'] === 'gia-tang-dan')>Giá thấp đến cao</option>
+            <option value="gia-giam-dan" @selected($filters['sort'] === 'gia-giam-dan')>Giá cao đến thấp</option>
+            <option value="ten-a-z" @selected($filters['sort'] === 'ten-a-z')>Tên A → Z</option>
+        </select>
+        <noscript><button type="submit" form="product-filter-form" class="text-sm text-sage-700">Áp dụng</button></noscript>
     </div>
 </div>
 

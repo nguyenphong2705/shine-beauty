@@ -473,6 +473,9 @@ Route::post('/quan-tri/dang-xuat', [AdminAuthController::class, 'logout'])->name
  * - Controller: AdminController@index
  */
 Route::get('/quan-tri', [AdminController::class, 'index'])->name('admin.index');
+Route::get('/quan-tri/tai-khoan', [\App\Http\Controllers\AdminAccountController::class, 'index'])->name('admin.accounts.index');
+Route::post('/quan-tri/tai-khoan', [\App\Http\Controllers\AdminAccountController::class, 'store'])->name('admin.accounts.store');
+Route::put('/quan-tri/tai-khoan/{user}', [\App\Http\Controllers\AdminAccountController::class, 'update'])->name('admin.accounts.update');
 
 /**
  * Tab Thống kê số liệu kinh doanh & Phân tích KPI, biểu đồ doanh thu.
