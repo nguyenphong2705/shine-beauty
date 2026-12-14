@@ -26,6 +26,7 @@ class BankTransferPaymentTest extends TestCase
         parent::setUp();
 
         config([
+            'services.sepay.webhook_auth' => 'apikey',
             'services.sepay.webhook_token' => $this->webhookToken,
             'services.sepay.match_prefix' => 'DH',
             'services.vietqr.bank_id' => 'VCB',
@@ -85,7 +86,7 @@ class BankTransferPaymentTest extends TestCase
             'volume' => '30ml',
         ]);
 
-        // Gửi kèm price=1₫ giả mạo từ client -> Backend phải bỏ qua và tính đúng 2 * 260.000 = 520.000₫ + 15.000₫ ship nội thành = 535.000₫ (vì < 900.000₫)
+        // Giá từ client bị bỏ qua: 520.000₫ tiền hàng + 52.000₫ VAT + 15.000₫ vận chuyển.
         $response = $this->postJson('/api/orders', [
             'customer_name' => 'Trần Thanh Tuyền',
             'phone' => '0912345678',
@@ -104,7 +105,7 @@ class BankTransferPaymentTest extends TestCase
 
         $response->assertStatus(201)
             ->assertJsonPath('success', true)
-            ->assertJsonPath('data.total_amount', 535000)
+            ->assertJsonPath('data.total_amount', 587000)
             ->assertJsonPath('data.payment_status', 'PENDING_PAYMENT');
     }
 

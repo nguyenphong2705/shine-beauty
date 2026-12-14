@@ -31,20 +31,6 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
-        try {
-            $localFlagFile = sys_get_temp_dir().'/shine_boot_schema_checked_v1.flag';
-            if (! is_file($localFlagFile)) {
-                if (! Cache::get('app.boot_schema_checked_v1')) {
-                    \App\Models\User::ensureCustomerFeaturesSchema();
-                    \App\Models\Product::ensureUnder500kProductsSeeded();
-                    Cache::put('app.boot_schema_checked_v1', true, now()->addHours(12));
-                }
-                @file_put_contents($localFlagFile, '1');
-            }
-        } catch (\Throwable) {
-            // Bỏ qua nếu bảng chưa được migrate
-        }
-
         $flushCatalogCache = static function (): void {
             foreach ([
                 'home.categories.v1',

@@ -195,7 +195,7 @@
             @php
                 $isProductFavorited = auth()->check() && in_array((int) $product->id, $wishlistProductIds ?? [], true);
             @endphp
-            <form action="{{ route('cart.add') }}" method="POST" class="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-2">
+            <form action="{{ route('cart.add') }}" method="POST" data-cart-add class="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-2">
                 @csrf
                 <input type="hidden" name="product_id" value="{{ $product->id }}">
 

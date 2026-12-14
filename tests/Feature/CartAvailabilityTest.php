@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\User;
 use App\Services\CheckoutService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use RuntimeException;
@@ -13,6 +14,22 @@ use Tests\TestCase;
 class CartAvailabilityTest extends TestCase
 {
     use DatabaseTransactions;
+
+    public function test_ajax_add_updates_session_drawer_and_saved_cart(): void
+    {
+        $product = Product::query()->where('is_active', true)->firstOrFail();
+        $user = User::query()->firstOrFail();
+        $user->cartItems()->where('product_id', $product->id)->delete();
+
+        $this->actingAs($user)->withSession(['cart' => []])
+            ->postJson(route('cart.add'), ['product_id' => $product->id, 'quantity' => 2])
+            ->assertOk()->assertJsonPath('count', 2)
+            ->assertJsonStructure(['message', 'count', 'drawer']);
+
+        $this->assertDatabaseHas('cart_items', [
+            'user_id' => $user->id, 'product_id' => $product->id, 'quantity' => 2,
+        ]);
+    }
 
     public function test_hidden_product_is_removed_from_session_and_cannot_be_ordered(): void
     {

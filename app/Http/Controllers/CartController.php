@@ -6,6 +6,7 @@ use App\Models\CartItem;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -94,10 +95,10 @@ class CartController extends Controller
      * @param Request $request Yêu cầu HTTP chứa 'product_id', 'quantity', và tùy chọn 'buy_now'
      * @return RedirectResponse Chuyển hướng quay lại hoặc chuyển đến trang thanh toán
      */
-    public function add(Request $request): RedirectResponse
+    public function add(Request $request): RedirectResponse|JsonResponse
     {
         $request->validate([
-            'product_id' => 'required|exists:products,id',
+            'product_id' => 'required|integer',
             'quantity' => 'nullable|integer|min:1|max:50',
         ]);
 
@@ -130,15 +131,28 @@ class CartController extends Controller
 
         // Lưu bản ghi vào DB nếu tài khoản đã đăng nhập
         if (Auth::check()) {
-            CartItem::updateOrCreate(
-                [
+            CartItem::upsert(
+                [[
                     'user_id' => Auth::id(),
                     'product_id' => $product->id,
-                ],
-                [
                     'quantity' => $cart[$id]['quantity'],
-                ]
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]],
+                ['user_id', 'product_id'],
+                ['quantity', 'updated_at']
             );
+        }
+
+        if ($request->expectsJson() && !$request->boolean('buy_now')) {
+            $cartCount = collect($cart)->sum('quantity');
+            $cartTotal = collect($cart)->sum(fn ($item) => $item['price'] * $item['quantity']);
+
+            return response()->json([
+                'message' => "Đã thêm \"{$product->name}\" vào giỏ hàng!",
+                'count' => $cartCount,
+                'drawer' => view('partials.cart-drawer', compact('cart', 'cartCount', 'cartTotal'))->render(),
+            ]);
         }
 
         // Nếu bấm "Mua ngay" -> chuyển thẳng đến trang thanh toán
