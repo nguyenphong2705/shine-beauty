@@ -20,6 +20,30 @@ class OtpAndOrderCancellationTest extends TestCase
 {
     use DatabaseTransactions;
 
+    public function test_admin_cancellation_restores_stock_only_once_and_cannot_reopen(): void
+    {
+        $admin = User::query()->where('is_admin', true)->firstOrFail();
+        $product = Product::query()->where('is_active', true)->firstOrFail();
+        $stock = $product->stock;
+        $order = Order::create([
+            'customer_name' => 'Test', 'phone' => '0909555666', 'address' => 'Test',
+            'payment_method' => 'COD', 'payment_status' => 'UNPAID',
+            'status' => 'PENDING', 'order_status' => 'PENDING', 'total_amount' => 100000,
+        ]);
+        OrderItem::create(['order_id' => $order->id, 'product_id' => $product->id, 'quantity' => 2, 'price' => 50000]);
+
+        $this->actingAs($admin)->patch(route('admin.orders.status', $order), ['status' => 'CANCELLED'])->assertSessionHasNoErrors();
+        $this->assertSame($stock + 2, $product->fresh()->stock);
+        $this->assertSame('CANCELLED', $order->fresh()->order_status);
+
+        $this->patch(route('admin.orders.status', $order), ['status' => 'CANCELLED'])->assertSessionHasNoErrors();
+        $this->assertSame($stock + 2, $product->fresh()->stock);
+
+        $this->patch(route('admin.orders.status', $order), ['status' => 'PENDING'])->assertSessionHasErrors('status');
+        $this->assertSame('CANCELLED', $order->fresh()->status);
+        $this->assertSame($stock + 2, $product->fresh()->stock);
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -251,6 +275,8 @@ class OtpAndOrderCancellationTest extends TestCase
             ->assertJsonPath('code', 'ORDER_CANCELLED');
 
         $this->assertEquals('CANCELLED', $order->fresh()->status);
+        $this->assertEquals(12, $product->fresh()->stock);
+        $this->postJson(route('customer.orders.cancel', $order))->assertStatus(422);
         $this->assertEquals(12, $product->fresh()->stock);
     }
 }

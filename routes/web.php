@@ -273,6 +273,13 @@ Route::get('/tra-cuu-don-hang', [CheckoutController::class, 'trackOrders'])->nam
  */
 Route::get('/thanh-toan/don-hang/{order}/kiem-tra-thanh-toan', [CheckoutController::class, 'checkQrPaymentStatus'])->name('checkout.qr.check');
 
+// Các đường dẫn thanh toán dùng cùng session của website.
+Route::get('/thanh-toan/api/don-hang/{orderCode}', [\App\Http\Controllers\PaymentController::class, 'show'])->name('checkout.payment.show');
+Route::get('/thanh-toan/api/don-hang/{orderCode}/trang-thai', [\App\Http\Controllers\PaymentController::class, 'status'])->name('checkout.payment.status');
+Route::post('/webhooks/sepay', [\App\Http\Controllers\PaymentWebhookController::class, 'handleSePay'])
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
+    ->name('checkout.sepay.webhook');
+
 /**
  * Xác thực giao dịch chuyển khoản qua mã QR cho đơn hàng.
  */

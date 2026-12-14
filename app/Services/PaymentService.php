@@ -223,7 +223,7 @@ class PaymentService
             );
             $lockedPayment->save();
 
-            $newOrderStatus = in_array($lockedOrder->status, ['PENDING', 'CANCELLED'], true)
+            $newOrderStatus = $lockedOrder->status === 'PENDING'
                 ? 'CONFIRMED'
                 : $lockedOrder->status;
 

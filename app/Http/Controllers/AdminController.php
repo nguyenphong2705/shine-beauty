@@ -18,8 +18,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use InvalidArgumentException;
 
@@ -884,19 +886,32 @@ class AdminController extends Controller
 
         $newStatus = (string) $request->input('status');
 
-        if ($order->isQrPayment() && !$order->isPaid() && in_array($newStatus, ['CONFIRMED', 'SHIPPING', 'COMPLETED'], true)) {
-            return back()->withErrors([
-                'status' => "Đơn hàng #ORDER-{$order->id} thanh toán bằng Mã QR hiện chưa thanh toán thành công (chưa xác thực chuyển khoản). Vui lòng xác thực đã nhận chuyển khoản trước khi duyệt/giao đơn hàng!",
-            ]);
-        }
+        DB::transaction(function () use ($order, $newStatus): void {
+            $locked = Order::query()->lockForUpdate()->findOrFail($order->id);
+            if ($locked->status === 'CANCELLED' && $newStatus !== 'CANCELLED') {
+                throw ValidationException::withMessages(['status' => 'Đơn đã hủy không thể mở lại. Hãy tạo đơn hàng mới.']);
+            }
+            if ($locked->isQrPayment() && !$locked->isPaid() && in_array($newStatus, ['CONFIRMED', 'SHIPPING', 'COMPLETED'], true)) {
+                throw ValidationException::withMessages(['status' => 'Đơn hàng chưa được xác nhận thanh toán.']);
+            }
 
-        $updateData = ['status' => $newStatus];
-        if ($order->payment_method === 'COD' && $newStatus === 'COMPLETED') {
-            $updateData['payment_status'] = 'PAID';
-            $updateData['paid_at'] = $order->paid_at ?? now();
-        }
-
-        $order->update($updateData);
+            $updateData = ['status' => $newStatus];
+            if ($newStatus === 'CANCELLED' && $locked->status !== 'CANCELLED') {
+                foreach ($locked->items()->orderBy('product_id')->get() as $item) {
+                    if ($item->product_id && $item->quantity > 0) {
+                        Product::whereKey($item->product_id)->increment('stock', (int) $item->quantity);
+                    }
+                }
+                if (!$locked->isPaid()) {
+                    $updateData['payment_status'] = 'CANCELLED';
+                }
+            }
+            if ($locked->payment_method === 'COD' && $newStatus === 'COMPLETED') {
+                $updateData['payment_status'] = 'PAID';
+                $updateData['paid_at'] = $locked->paid_at ?? now();
+            }
+            $locked->update($updateData);
+        });
 
         return back()->with('success', "Đã cập nhật trạng thái đơn hàng #ORDER-{$order->id} sang {$order->status}.");
     }

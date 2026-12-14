@@ -1216,11 +1216,13 @@ class CustomerAuthController extends Controller
         \Illuminate\Support\Facades\DB::transaction(function () use ($order, $user, $cancelReason): void {
             /** @var Order|null $locked */
             $locked = Order::with(['items', 'payment'])->lockForUpdate()->find($order->id);
-            if (! $locked || $locked->status === 'CANCELLED') {
-                return;
+            if (! $locked || $locked->status === 'CANCELLED' || in_array($locked->status, ['SHIPPING', 'COMPLETED'], true) || $locked->isPaid()) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'order' => 'Trạng thái đơn hàng đã thay đổi, không thể hủy. Vui lòng tải lại trang.',
+                ]);
             }
 
-            foreach ($locked->items as $item) {
+            foreach ($locked->items->sortBy('product_id') as $item) {
                 if ($item->product_id && $item->quantity > 0) {
                     Product::whereKey($item->product_id)->increment('stock', (int) $item->quantity);
                 }

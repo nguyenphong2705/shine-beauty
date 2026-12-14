@@ -118,7 +118,7 @@ class BankTransferPaymentTest extends TestCase
 
         $response = $this->withHeaders([
             'Authorization' => 'Apikey ' . $this->webhookToken,
-        ])->postJson('/api/webhooks/sepay', [
+        ])->postJson('/webhooks/sepay', [
             'id' => 900001,
             'gateway' => 'Vietcombank',
             'transactionDate' => now()->format('Y-m-d H:i:s'),

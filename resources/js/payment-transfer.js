@@ -165,7 +165,7 @@ export function initBankTransferPaymentWidget() {
 
     async function fetchInitialPaymentInfo() {
         try {
-            const response = await axios.get(`/api/orders/${encodeURIComponent(orderCode)}/payment`, {
+            const response = await axios.get(`/thanh-toan/api/don-hang/${encodeURIComponent(orderCode)}`, {
                 headers: { 'Accept': 'application/json' }
             });
             if (response.data && response.data.success && response.data.data) {
@@ -181,7 +181,7 @@ export function initBankTransferPaymentWidget() {
             if (pollingBadgeEl) {
                 pollingBadgeEl.textContent = 'Đang đồng bộ trạng thái thanh toán...';
             }
-            const response = await axios.get(`/api/orders/${encodeURIComponent(orderCode)}/payment-status`, {
+            const response = await axios.get(`/thanh-toan/api/don-hang/${encodeURIComponent(orderCode)}/trang-thai`, {
                 headers: { 'Accept': 'application/json' }
             });
             if (response.data && response.data.success) {
