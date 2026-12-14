@@ -7,9 +7,11 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::table('orders', function (Blueprint $table): void {
-            $table->string('customer_email')->nullable();
-        });
+        if (!Schema::hasColumn('orders', 'customer_email')) {
+            Schema::table('orders', function (Blueprint $table): void {
+                $table->string('customer_email')->nullable();
+            });
+        }
     }
 
     public function down(): void
