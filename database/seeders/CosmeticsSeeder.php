@@ -28,7 +28,7 @@ class CosmeticsSeeder extends Seeder
 
         // 0. Tạo tài khoản Quản trị viên Chủ Shop (Shop Admin Accounts)
         User::create([
-            'name' => 'Chủ Shop Lumina Beauty',
+            'name' => 'Chủ Shop Shine Beauty',
             'username' => 'admin',
             'email' => 'admin@luminabeauty.vn',
             'phone' => '0901000888',
@@ -43,7 +43,7 @@ class CosmeticsSeeder extends Seeder
             'username' => 'nguyenphong2705',
             'email' => 'phongdev3979@gmail.com',
             'phone' => '0909270599',
-            'address' => 'Showroom Lumina Beauty Quận 1, TP.HCM',
+            'address' => 'Showroom Shine Beauty Quận 1, TP.HCM',
             'password' => Hash::make('Admin@123456'),
             'is_admin' => true,
             'role' => 'admin',

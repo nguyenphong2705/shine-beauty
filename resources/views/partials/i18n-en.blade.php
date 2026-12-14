@@ -250,7 +250,7 @@
         'Cách 2: Đăng nhập bằng Email': 'Option 2: Sign in with Email',
         'Đặc Quyền Tài Khoản Khách Hàng': 'Customer Account Benefits',
         'Tiện Ích Khi Đăng Nhập': 'Member Perks',
-        'Chưa có tài khoản? Đăng ký mới': 'New to Lumina? Create an Account',
+        'Chưa có tài khoản? Đăng ký mới': 'New to Shine? Create an Account',
         'Tạo Tài Khoản Khách Hàng Mới': 'Create Customer Account',
         'Khách Hàng Thân Thiết': 'VIP Member',
         '🛍️ Tiếp tục mua sắm': '🛍️ Continue Shopping',
