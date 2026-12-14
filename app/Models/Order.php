@@ -16,6 +16,7 @@ class Order extends Model
         'order_code',
         'user_id',
         'customer_name',
+        'customer_email',
         'phone',
         'address',
         'note',
@@ -40,6 +41,18 @@ class Order extends Model
 
     protected static function booted(): void
     {
+        static::updated(function (Order $order): void {
+            if ($order->wasChanged('payment_status') && $order->payment_status === 'PAID' && $order->getOriginal('payment_status') !== 'PAID') {
+                $id = $order->id;
+                \Illuminate\Support\Facades\DB::afterCommit(function () use ($id): void {
+                    $updatedOrder = Order::query()->with('items.product')->find($id);
+                    if ($updatedOrder) {
+                        app(\App\Services\OrderEmailService::class)->send($updatedOrder, 'paid');
+                    }
+                });
+            }
+        });
+
         static::saving(function (Order $order): void {
             if ($order->isDirty('status') && !$order->isDirty('order_status')) {
                 $order->order_status = (string) $order->status;

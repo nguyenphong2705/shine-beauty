@@ -40,6 +40,7 @@ class StoreOrderRequest extends FormRequest
     {
         return [
             'customer_name' => ['required', 'string', 'max:255'],
+            'customer_email' => ['required', 'email', 'max:255'],
             'phone' => ['required', 'string', 'regex:/^(0|\+84)[0-9]{8,10}$/'],
             'province' => ['nullable', 'string', 'max:150'],
             'district' => ['nullable', 'string', 'max:150'],

@@ -450,6 +450,11 @@
                     </div>
 
                     <div>
+                        <label for="checkout-customer-email" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-2">Email nhận thông tin đơn hàng *</label>
+                        <input type="email" id="checkout-customer-email" name="customer_email" required maxlength="255" value="{{ old('customer_email', auth()->user()->email ?? '') }}" placeholder="ban@example.com" class="w-full px-4 py-3 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-300">
+                    </div>
+
+                    <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-2">Ghi chú đơn hàng (Tùy chọn)</label>
                         <textarea name="note" rows="2" placeholder="Ghi chú giao giờ hành chính hoặc gói quà tặng..." class="w-full px-4 py-3 text-sm rounded-2xl border border-sage-200 bg-[#F5FAF7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-300">{{ old('note') }}</textarea>
                     </div>

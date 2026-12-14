@@ -30,6 +30,7 @@ class OrderController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'customer_name' => ['required', 'string', 'max:120'],
+            'customer_email' => ['nullable', 'email', 'max:255'],
             'phone' => ['required', 'string', 'regex:/^[0-9+\-\s]{9,15}$/'],
             'address' => ['required', 'string', 'max:500'],
             'province' => ['nullable', 'string', 'max:100'],
@@ -85,6 +86,7 @@ class OrderController extends Controller
         try {
             $order = $this->checkoutService->placeOrder([
                 'customer_name' => $validated['customer_name'],
+                'customer_email' => $validated['customer_email'] ?? null,
                 'phone' => preg_replace('/[^0-9+]/', '', (string) $validated['phone']) ?: $validated['phone'],
                 'full_address' => $validated['address'],
                 'province' => $validated['province'] ?? 'TP. Hồ Chí Minh',

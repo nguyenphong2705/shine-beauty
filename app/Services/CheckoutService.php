@@ -312,6 +312,7 @@ class CheckoutService
             $order = Order::query()->create([
                 'user_id' => $userId,
                 'customer_name' => $validatedData['customer_name'],
+                'customer_email' => $validatedData['customer_email'] ?? ($userId ? \App\Models\User::query()->whereKey($userId)->value('email') : null),
                 'phone' => $validatedData['phone'],
                 'address' => $validatedData['full_address'],
                 'note' => $noteWithShipping,
@@ -339,7 +340,10 @@ class CheckoutService
                 CartItem::query()->where('user_id', $userId)->delete();
             }
 
-            return $order->fresh(['payment', 'items.product']);
+            $order = $order->fresh(['payment', 'items.product']);
+            DB::afterCommit(fn () => app(OrderEmailService::class)->send($order, 'placed'));
+
+            return $order;
         });
     }
 }
