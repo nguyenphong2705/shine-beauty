@@ -184,6 +184,7 @@
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col bg-[#F5FAF7] text-stone-800">
+    <div class="bg-stone-900 px-4 py-1.5 text-center text-xs font-semibold tracking-wide text-white">Website Demo</div>
     @include('partials.loading-animation')
     @php
         $cart = session('cart', []);

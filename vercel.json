@@ -14,7 +14,7 @@
       "dest": "/public/$1$2"
     },
     {
-      "src": "/(favicon\\..*|logo.*\\.(?:png|svg)|robots\\.txt)",
+      "src": "/(favicon\\..*|logo.*\\.(?:png|svg)|shine-brand-logo\\.png|robots\\.txt)",
       "dest": "/public/$1"
     },
     {
