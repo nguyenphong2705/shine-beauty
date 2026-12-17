@@ -229,6 +229,10 @@
                         <span class="font-semibold text-stone-800">{{ $successOrder->phone }}</span>
                     </div>
                     <div class="flex justify-between gap-4">
+                        <span class="text-stone-500">Email liên hệ:</span>
+                        <span class="font-semibold text-stone-800 text-right break-all">{{ $successOrder->customer_email ?: ($successOrder->user?->email ?? 'Chưa có email') }}</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
                         <span class="text-stone-500 flex-shrink-0">Địa chỉ nhận hàng:</span>
                         <span class="font-semibold text-stone-800 text-right">{{ $successOrder->address }}</span>
                     </div>
@@ -297,7 +301,7 @@
                         <div class="flex items-start sm:items-center gap-2 text-xs text-red-700">
                             <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 font-bold flex-shrink-0">!</span>
                             <span>
-                                <strong>Lưu ý Hủy Đơn Hàng:</strong> Phải đăng nhập đúng tài khoản có SĐT chính chủ (<strong>{{ $successOrder->phone }}</strong>) mới hủy được đơn hàng vừa đặt.
+                                <strong>Lưu ý Hủy Đơn Hàng:</strong> Phải đăng nhập đúng tài khoản có SĐT chính chủ (<strong>{{ $successOrder->phone }}</strong>) hoặc liên hệ Hotline 1900 6868 để hủy đơn hàng vừa đặt.
                             </span>
                         </div>
                         @if($isSuccessOrderPhoneMatched)
